@@ -7,6 +7,24 @@
 //   - results are marked source='web' and never overwrite permit-sourced stakeholders
 import { pool } from "../../lib/db";
 import { linkStakeholder, looksLikeCompany, type FoundStakeholder } from "./link";
+
+/** "Jane Doe", "J. Smith", "Mary-Ann O'Brien": a person's name, not a company. */
+export function looksLikePerson(name: string) {
+  const n = name.trim();
+  if (looksLikeCompany(n)) return false;
+  return /^[A-Z][a-zA-Z'’-]+(\s+[A-Z]\.?)?\s+[A-Z][a-zA-Z'’-]+$/.test(n) || /^[A-Z]\.\s*[A-Z][a-z]+$/.test(n);
+}
+
+/** Pull the {"stakeholders": ...} object out of an answer that may have prose or a code fence around it. */
+export function extractJson(text: string): any | null {
+  const starts = [text.lastIndexOf('{"stakeholders"'), text.lastIndexOf("{\n"), text.indexOf("{")].filter((i) => i >= 0);
+  for (const start of starts) {
+    for (let end = text.lastIndexOf("}"); end > start; end = text.lastIndexOf("}", end - 1)) {
+      try { return JSON.parse(text.slice(start, end + 1)); } catch { /* keep shrinking */ }
+    }
+  }
+  return null;
+}
 import type { StakeholderRole } from "../types";
 
 const ROLES: StakeholderRole[] = ["developer", "owner", "general_contractor", "architect", "designer"];
@@ -54,13 +72,8 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
 /** Parse and validate the model's answer against the URLs the search actually returned. */
 export function validateFindings(finalText: string, returnedUrls: Set<string>): { kept: Omit<FoundStakeholder, "source">[]; dropped: string[] } {
   const dropped: string[] = [];
-  let parsed: any;
-  try {
-    const json = finalText.slice(finalText.indexOf("{"), finalText.lastIndexOf("}") + 1);
-    parsed = JSON.parse(json);
-  } catch {
-    return { kept: [], dropped: ["unparseable answer"] };
-  }
+  const parsed = extractJson(finalText);
+  if (!parsed) return { kept: [], dropped: ["unparseable answer"] };
   const hosts = new Set([...returnedUrls].map(host));
   const kept: Omit<FoundStakeholder, "source">[] = [];
   for (const s of Array.isArray(parsed?.stakeholders) ? parsed.stakeholders : []) {
@@ -69,7 +82,7 @@ export function validateFindings(finalText: string, returnedUrls: Set<string>): 
     if (!name) continue;
     if (!ROLES.includes(s.role)) { dropped.push(`${name}: role ${s.role}`); continue; }
     if (!["high", "medium"].includes(s.confidence)) { dropped.push(`${name}: confidence ${s.confidence}`); continue; }
-    if (!looksLikeCompany(name)) { dropped.push(`${name}: not clearly a company`); continue; }
+    if (looksLikePerson(name)) { dropped.push(`${name}: looks like a person`); continue; }
     if (!returnedUrls.has(url) && !hosts.has(host(url))) { dropped.push(`${name}: source not in search results`); continue; }
     kept.push({
       name, role: s.role, website: s.website ? String(s.website).replace(/^https?:\/\//, "").replace(/\/$/, "") : null,
@@ -112,11 +125,29 @@ export async function researchProject(c: Candidate, opts: { call?: ApiCall; mode
       if (b.type === "web_search_tool_result" && Array.isArray(b.content)) for (const r of b.content) if (r.url) urls.add(r.url);
       if (b.type === "text") for (const cit of b.citations ?? []) if (cit.url) urls.add(cit.url);
     }
-    finalText = (res.content ?? []).filter((b: any) => b.type === "text").map((b: any) => b.text).join("\n");
+    // With citations, one answer arrives as many text blocks; join them back without separators
+    finalText = (res.content ?? []).filter((b: any) => b.type === "text").map((b: any) => b.text).join("");
     if (res.stop_reason !== "pause_turn") break;
     messages.push({ role: "assistant", content: res.content }); // long search turn: continue it
   }
+  // Fallback: the model answered in prose. Convert it to the JSON shape with a cheap tool-less call.
+  // Validation below still requires every source URL to be one the search actually returned.
+  if (!extractJson(finalText) && finalText.trim()) {
+    const fix = await call({
+      model: opts.model ?? process.env.ENRICH_MODEL ?? "claude-haiku-5-5",
+      max_tokens: 1000,
+      system: "Convert the research notes into JSON exactly in this shape and output nothing else: " +
+        '{"stakeholders":[{"name":"","role":"developer|owner|general_contractor|architect|designer","website":null,"source_url":"","evidence":"","confidence":"high|medium"}],"notes":""}. ' +
+        "Only include companies the notes explicitly tie to the project, with the URL the notes give for each. Never add anything not in the notes.",
+      messages: [{ role: "user", content: finalText.slice(0, 8000) }],
+    });
+    inTok += fix.usage?.input_tokens ?? 0;
+    outTok += fix.usage?.output_tokens ?? 0;
+    const fixed = (fix.content ?? []).filter((b: any) => b.type === "text").map((b: any) => b.text).join("");
+    if (extractJson(fixed)) finalText = fixed;
+  }
   const { kept, dropped } = validateFindings(finalText, urls);
+  if (dropped.includes("unparseable answer")) console.warn(`[web-enrich] unparseable answer for ${c.normalized_address}: ${finalText.slice(0, 240).replace(/\s+/g, " ")}`);
   return { kept, dropped, searches, inTok, outTok };
 }
 
@@ -143,6 +174,7 @@ export async function enrichFromWeb(opts: { maxProjects?: number; maxSearches?: 
        AND COALESCE(array_length(p.target_trades, 1), 0) > 0
        AND NOT (COALESCE(r.roles, '{}') @> ARRAY['general_contractor'] AND COALESCE(r.roles, '{}') && ARRAY['architect', 'developer', 'owner'])
        AND (p.web_enriched_at IS NULL
+            OR p.web_enrichment_note LIKE '%unparseable answer%'
             OR (p.web_enriched_at < now() - interval '30 days' AND NOT COALESCE(r.roles, '{}') @> ARRAY['general_contractor']))
      ORDER BY p.declared_value_cad DESC
      LIMIT $2`,

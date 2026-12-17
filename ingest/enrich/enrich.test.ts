@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validateFindings } from "./web";
+import { extractJson, looksLikePerson, validateFindings } from "./web";
 import { looksLikeCompany } from "./link";
 import { dpRole } from "./calgary-dp";
 
@@ -43,4 +43,19 @@ test("keeps cited companies, drops uncited, people, bad roles, low confidence", 
 test("unparseable or empty answers keep nothing", () => {
   assert.deepEqual(validateFindings("I couldn't find anything reliable.", urls).kept, []);
   assert.deepEqual(validateFindings(answer([]), urls).kept, []);
+});
+
+test("answers split across citation blocks or wrapped in prose still parse", () => {
+  const json = answer([{ name: "Cologix", role: "developer", source_url: "https://marcon.ca/projects/w13", evidence: "Cologix VAN3 data centre", confidence: "high" }]);
+  assert.ok(extractJson("Based on my research:\n```json\n" + json + "\n```\nLet me know."));
+  const { kept } = validateFindings("Here you go " + json, urls);
+  assert.deepEqual(kept.map((k) => k.name), ["Cologix"]); // one-word brand is fine
+});
+
+test("person detection", () => {
+  assert.ok(looksLikePerson("Jane Doe"));
+  assert.ok(looksLikePerson("Mary-Ann O'Brien"));
+  assert.ok(!looksLikePerson("Cologix"));
+  assert.ok(!looksLikePerson("Bosa Properties"));
+  assert.ok(!looksLikePerson("Westbank Corp"));
 });
