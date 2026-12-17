@@ -16,13 +16,20 @@ function category(permitType: string): RawPermit["category"] {
   return null;
 }
 
+function revisionedNumber(r: any) {
+  const num = String(r.PERMIT_NUM).trim();
+  const rev = String(r.REVISION_NUM ?? "").trim();
+  return rev && !/^0+$/.test(rev) ? `${num} rev ${rev}` : num;
+}
+
 export function mapToronto(r: any): RawPermit {
   const street = [r.STREET_NUM, r.STREET_NAME, r.STREET_TYPE, r.STREET_DIRECTION].filter(Boolean).join(" ");
   const parties: RawParty[] = [];
   if (r.BUILDER_NAME) parties.push({ name: r.BUILDER_NAME, role: "general_contractor" });
   return {
     source: "toronto",
-    permit_number: String(r.PERMIT_NUM).trim(),
+    // Toronto's key is PERMIT_NUM + REVISION_NUM; revisions share a permit number
+    permit_number: revisionedNumber(r),
     city: "Toronto",
     raw_address: street,
     postal_code: r.POSTAL ?? null,

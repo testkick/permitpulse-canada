@@ -37,11 +37,13 @@ export async function mergePermit(db: PoolClient, p: RawPermit, opts: { offline:
 
   // Is this an unchanged re-delivery of a permit we already have? Then skip the expensive bits.
   const prior = await db.query(
-    `SELECT id, project_id, raw_description, status FROM permits
-     WHERE source=$1 AND municipal_permit_number=$2 ORDER BY id LIMIT 1`,
-    [p.source, p.permit_number],
+    `SELECT id, project_id FROM permits
+     WHERE source=$1 AND municipal_permit_number=$2
+       AND raw_description IS NOT DISTINCT FROM $3::text AND status IS NOT DISTINCT FROM $4::project_status
+     LIMIT 1`,
+    [p.source, p.permit_number, p.description ?? null, p.status ?? null],
   );
-  if (prior.rowCount && prior.rows[0].raw_description === (p.description ?? null) && prior.rows[0].status === (p.status ?? null)) {
+  if (prior.rowCount) {
     return { projectId: prior.rows[0].project_id, createdProject: false, createdPermit: false, skipped: true };
   }
 
