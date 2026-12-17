@@ -42,3 +42,11 @@ test("province/city names inside a street name survive", () => {
   assert.equal(normalizeAddress("3100 rue Ontario Est").key, "3100 RUE ONTARIO E");
   assert.equal(normalizeAddress("45 York St, Toronto ON").key, "45 YORK ST");
 });
+
+test("Edmonton unit-before-comma forms", () => {
+  assert.equal(normalizeAddress("G3, 18132 - 73 STREET NW").key, "18132 73 ST NW");
+  assert.equal(normalizeAddress("REAR, 11540 - 80 STREET NW").key, "11540 80 ST NW");
+  assert.equal(normalizeAddress("G3, 18132 - 73 STREET NW").unit, "G3");
+  // Montreal "civic, street" form must be untouched
+  assert.equal(normalizeAddress("1450, rue Peel").key, "1450 RUE PEEL");
+});

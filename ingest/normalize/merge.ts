@@ -13,6 +13,7 @@ import { normalizeAddress } from "./address";
 import { geocode } from "./geocode";
 import { classify, roleFromName } from "./classify";
 
+const toInt = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? null : Math.round(v));
 const STATUS_RANK: Record<ProjectStatus, number> = { applied: 0, in_review: 1, issued: 2, completed: 3 };
 
 export function stakeholderKey(name: string) {
@@ -76,7 +77,7 @@ export async function mergePermit(db: PoolClient, p: RawPermit, opts: { offline:
        RETURNING *`,
       [addr.key, p.city, province, postal, lat, lng, c.scale_category, c.work_type, status,
        isBuilding || c.permit_category === "demolition" ? p.declared_value_cad ?? null : null,
-       c.dwelling_units ?? null, p.floor_area_sqm ?? null, c.storeys ?? null, c.source, activity],
+       toInt(c.dwelling_units), p.floor_area_sqm ?? null, toInt(c.storeys), c.source, activity],
     );
     project = ins.rows[0];
     createdProject = true;
@@ -87,18 +88,18 @@ export async function mergePermit(db: PoolClient, p: RawPermit, opts: { offline:
     // A trade permit on an existing project only bumps activity/status; a building permit can (re)set scale.
     await db.query(
       `UPDATE projects SET
-         status = $2,
+         status = $2::project_status,
          scale_category = CASE WHEN $3 OR scale_category IS NULL THEN $4::scale_category ELSE scale_category END,
          work_type = CASE WHEN $3 OR work_type IS NULL THEN $5::work_type ELSE work_type END,
-         declared_value_cad = CASE WHEN $3 THEN GREATEST(COALESCE(declared_value_cad,0), COALESCE($6,0)) ELSE declared_value_cad END,
-         dwelling_units = GREATEST(dwelling_units, $7), floor_area_sqm = GREATEST(floor_area_sqm, $8), storeys = GREATEST(storeys, $9),
-         postal_code = COALESCE(postal_code, $10), lat = COALESCE(lat, $11), lng = COALESCE(lng, $12),
-         classification_source = CASE WHEN $3 THEN $13 ELSE classification_source END,
+         declared_value_cad = CASE WHEN $3 THEN NULLIF(GREATEST(COALESCE(declared_value_cad,0), COALESCE($6::numeric,0)), 0) ELSE declared_value_cad END,
+         dwelling_units = GREATEST(dwelling_units, $7::int), floor_area_sqm = GREATEST(floor_area_sqm, $8::numeric), storeys = GREATEST(storeys, $9::int),
+         postal_code = COALESCE(postal_code, $10::text), lat = COALESCE(lat, $11::float8), lng = COALESCE(lng, $12::float8),
+         classification_source = CASE WHEN $3 THEN $13::text ELSE classification_source END,
          first_seen_at = LEAST(first_seen_at, COALESCE($14::timestamptz, first_seen_at)),
          last_updated_at = GREATEST(last_updated_at, COALESCE($14::timestamptz, now()))
        WHERE id = $1`,
       [project.id, nextStatus, isBuilding, c.scale_category, c.work_type, p.declared_value_cad ?? null,
-       c.dwelling_units ?? null, p.floor_area_sqm ?? null, c.storeys ?? null, postal, lat, lng, c.source, activity],
+       toInt(c.dwelling_units), p.floor_area_sqm ?? null, toInt(c.storeys), postal, lat, lng, c.source, activity],
     );
   }
 

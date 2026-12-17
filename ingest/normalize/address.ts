@@ -69,6 +69,11 @@ export function normalizeAddress(raw: string): NormalizedAddress {
   s = s.replace(/#\s*([A-Z0-9-]+)/g, (_m, u) => { unit = unit ?? u; return " "; });
 
   s = s.replace(/^[\s,\-]+/, "");
+  // Unit/position before the civic number: "G3, 18132 - 73 STREET NW", "REAR, 11540 - 80 STREET NW"
+  s = s.replace(/^([A-Z]{0,2}\d{0,4}[A-Z]?|REAR|FRONT|BSMT|BASEMENT|UPPER|LOWER|MAIN)\s*,\s*(?=\d)/, (_m, u) => {
+    unit = unit ?? u;
+    return "";
+  });
   s = s.replace(/^(\d+[A-Z]?)\s*,\s*/, "$1 ");
   s = s.split(",")[0];
   // Province / city names only when trailing ("123 ONTARIO ST" and "45 YORK ST" are real streets)
