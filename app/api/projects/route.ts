@@ -11,6 +11,7 @@ const LIMIT = 2500;
 
 export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
+  const limit = Math.min(LIMIT, Math.max(1, Number(sp.get("limit")) || LIMIT));
   const where: string[] = [];
   const params: unknown[] = [];
   const add = (sql: string, v: unknown) => { params.push(v); where.push(sql.replace("?", `$${params.length}`)); };
@@ -70,13 +71,13 @@ export async function GET(req: NextRequest) {
      LEFT JOIN leads_tracking l ON l.project_id = p.id AND l.user_id = ${uid}
      ${whereSql}
      ORDER BY ${order}
-     LIMIT ${LIMIT}`,
+     LIMIT ${limit}`,
     params,
   );
   const [{ total }] = await q<{ total: number }>(`${withSs} SELECT count(*)::int AS total FROM projects p ${whereSql}`, params.slice(0, -1));
   const cities = await q<{ city: string; n: number }>("SELECT city, count(*)::int AS n FROM projects GROUP BY city ORDER BY city");
   return NextResponse.json({
     projects: rows.map((r: any) => ({ ...r, roles: Array.from(new Set(r.stakeholders.map((s: any) => s.role))) })),
-    total, limit: LIMIT, cities,
+    total, limit, cities,
   });
 }
