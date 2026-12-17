@@ -45,7 +45,7 @@ Live project: **permitpulse-canada** on Railway, deploying from `main` of this r
 
 Both have `DATABASE_URL = ${{Postgres.DATABASE_URL}}`. Optional on **ingest**: `ANTHROPIC_API_KEY`, `GEOCODER` / `MAPBOX_TOKEN`, `GEOCODER_USER_AGENT`, `INGEST_CITIES`, `INGEST_LOOKBACK_DAYS`, `SOCRATA_APP_TOKEN`.
 
-Pushes to `main` redeploy both services. When you switch to real data, set `SEED_ON_EMPTY=false` on **web** and clear the demo rows once with `npx tsx scripts/migrate.ts --reset` (drops and recreates the schema), then let the ingest cron fill it.
+Pushes to `main` redeploy both services. Production runs on live data only: **web** has `SEED_ON_EMPTY=false`, and **ingest** has `REMOVE_DEMO_DATA=true`, which deletes any demo-seed permits (and the projects they touched) before each run. That step does nothing once they're gone. For a local demo, leave `SEED_ON_EMPTY` unset.
 
 ## How dedupe and merge work
 

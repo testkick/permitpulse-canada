@@ -2,9 +2,11 @@
 // and a cron schedule (e.g. "0 10 * * *" = 3am Pacific). It exits when done, as Railway cron requires.
 import { pool } from "../lib/db";
 import { runIngest } from "./pipeline";
+import { removeDemoData } from "./remove-demo";
 
 async function main() {
   const mode = (process.env.INGEST_MODE ?? "live") as "live" | "mock";
+  if (mode === "live" && process.env.REMOVE_DEMO_DATA === "true") await removeDemoData();
   const cities = (process.env.INGEST_CITIES ?? "vancouver,toronto,calgary,edmonton,montreal").split(",").map((s) => s.trim()).filter(Boolean);
   const summary = await runIngest({
     cities, mode,
