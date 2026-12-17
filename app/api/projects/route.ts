@@ -62,7 +62,7 @@ export async function GET(req: NextRequest) {
             (SELECT count(*)::int FROM permits pe WHERE pe.project_id = p.id) AS permit_count,
             COALESCE((SELECT json_agg(json_build_object(
                         'role', s.role, 'company_name', s.company_name, 'contact_name', s.contact_name,
-                        'phone', s.phone, 'email', s.email, 'is_repeat_builder', COALESCE(ss.is_repeat_builder, false)))
+                        'phone', s.phone, 'email', s.email, 'is_repeat_builder', COALESCE(ss.is_repeat_builder, false), 'source', ps.source))
                       FROM project_stakeholders ps JOIN stakeholders s ON s.id = ps.stakeholder_id
                       LEFT JOIN ss ON ss.stakeholder_id = s.id
                       WHERE ps.project_id = p.id), '[]') AS stakeholders,

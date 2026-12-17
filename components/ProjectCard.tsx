@@ -82,6 +82,7 @@ const ProjectCard = forwardRef<HTMLButtonElement, {
                 <span className="rounded bg-slate-900 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">{ROLE_LABEL[buyer.role]}</span>
                 <span className="truncate font-medium text-ink">{buyer.stakeholder.company_name}</span>
                 {buyer.stakeholder.is_repeat_builder && <Repeat size={12} className="shrink-0 text-emerald-600" aria-label="Repeat builder" />}
+                {buyer.stakeholder.source === "web" && <span className="shrink-0 rounded bg-amber-100 px-1 py-px text-[10px] font-semibold text-amber-800" title="Found online; verify before relying on it">web</span>}
               </div>
               {buyer.fallback && <div className="mt-0.5 text-[11px] text-ink-faint">{ROLE_LABEL[primaryBuyer(product, [], p.scale_category, p.declared_value_cad).role]} not on permit; next best buyer</div>}
             </div>

@@ -3,7 +3,7 @@ export type Scale = "single_family" | "multi_family" | "big_building";
 export type Status = "applied" | "in_review" | "issued" | "completed";
 export type LeadStage = "new" | "contacted" | "quoting" | "won" | "ignored";
 export type Role = "owner" | "architect" | "designer" | "general_contractor" | "sub_electrical" | "sub_mechanical" | "sub_plumbing"
-  | "glazing_sub" | "flooring_sub" | "millwork_sub" | "procurement_manager";
+  | "glazing_sub" | "flooring_sub" | "millwork_sub" | "procurement_manager" | "developer";
 
 export interface ProjectListItem {
   id: number;
@@ -38,6 +38,7 @@ export interface StakeholderLite {
   phone: string | null;
   email: string | null;
   is_repeat_builder: boolean;
+  source: "permit" | "calgary_dp" | "web";
 }
 
 export interface Filters {
@@ -63,6 +64,6 @@ export const LEAD_LABEL: Record<LeadStage, string> = {
 export const ROLE_LABEL: Record<Role, string> = {
   owner: "Owner", architect: "Architect", designer: "Designer", general_contractor: "General Contractor",
   sub_electrical: "Electrical", sub_mechanical: "Mechanical", sub_plumbing: "Plumbing",
-  glazing_sub: "Glazing", flooring_sub: "Flooring", millwork_sub: "Millwork", procurement_manager: "Procurement",
+  glazing_sub: "Glazing", flooring_sub: "Flooring", millwork_sub: "Millwork", procurement_manager: "Procurement", developer: "Developer",
 };
 export const SCALE_COLOR: Record<Scale, string> = { single_family: "#0d9488", multi_family: "#7c3aed", big_building: "#ea580c" };

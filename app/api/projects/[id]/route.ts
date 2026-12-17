@@ -19,6 +19,7 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
        FROM permits WHERE project_id = $1 ORDER BY COALESCE(issued_date, applied_date) DESC NULLS LAST, id DESC`, [id]),
     q(`SELECT s.id, s.company_name, s.contact_name, s.role, s.phone, s.email, s.website,
               ps.updated_at, pe.municipal_permit_number AS first_detected_permit,
+              ps.source, ps.source_url, ps.evidence, ps.confidence,
               COALESCE(ss.repeat_builder_count, 0) AS repeat_builder_count, COALESCE(ss.is_repeat_builder, false) AS is_repeat_builder
        FROM project_stakeholders ps JOIN stakeholders s ON s.id = ps.stakeholder_id
        LEFT JOIN stakeholder_stats ss ON ss.stakeholder_id = s.id

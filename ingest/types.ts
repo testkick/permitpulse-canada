@@ -8,7 +8,7 @@ export type PermitCategory = "building" | "electrical" | "plumbing" | "mechanica
 export type StakeholderRole =
   | "owner" | "architect" | "designer" | "general_contractor"
   | "sub_electrical" | "sub_mechanical" | "sub_plumbing"
-  | "glazing_sub" | "flooring_sub" | "millwork_sub" | "procurement_manager";
+  | "glazing_sub" | "flooring_sub" | "millwork_sub" | "procurement_manager" | "developer";
 
 export const CITY_PROVINCE: Record<string, string> = {
   Vancouver: "BC", Toronto: "ON", Calgary: "AB", Edmonton: "AB", Montreal: "QC",

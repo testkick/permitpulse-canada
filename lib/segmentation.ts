@@ -13,7 +13,7 @@ export type WorkScope = "ground_up" | "tenant_improvement" | "renovation_additio
 export type BuildPhase = "applied_spec" | "issued_enclosure" | "rough_in_electrical" | "drywall_finishing" | "completed";
 export type SegRole =
   | "owner" | "architect" | "designer" | "general_contractor" | "sub_electrical" | "sub_mechanical" | "sub_plumbing"
-  | "glazing_sub" | "flooring_sub" | "millwork_sub" | "procurement_manager";
+  | "glazing_sub" | "flooring_sub" | "millwork_sub" | "procurement_manager" | "developer";
 
 export const PRODUCTS: Product[] = ["windows_doors", "flooring_tile", "lighting", "interior_doors_millwork"];
 export const PRODUCT_LABEL: Record<Product, string> = {

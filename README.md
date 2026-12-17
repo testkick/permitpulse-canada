@@ -68,6 +68,21 @@ Pushes to `main` redeploy both services. Production runs on live data only: **we
 
 The ingest worker re-segments all projects after every run, because phases age with time. Rows are written only when something changed. To re-run the backfill by hand: `npm run backfill:segmentation`.
 
+## Stakeholder enrichment (who's behind projects the permit doesn't name)
+
+Runs at the end of every live ingest, after segmentation:
+
+1. **Calgary development permits** (`ingest/enrich/calgary-dp.ts`, data.calgary.ca `6933-unw5`). A development permit names its applicant, usually the developer or their architect, months before the building permit. Applications are matched to projects by normalized address. Calgary's "Non Business" applicants, individuals' names, surveyors and permit expediters are skipped. Links are stored with `source='calgary_dp'`. Disable with `ENRICH_CALGARY_DP=false`.
+2. **Web research** (`ingest/enrich/web.ts`): Claude plus the server-side `web_search` tool, for open multi-family and big-building projects of at least `ENRICH_WEB_MIN_VALUE` ($1M) that are still missing a GC or an architect/developer. Biggest projects go first.
+   - **Companies only.** Private individuals are never stored.
+   - **Every company must cite a page the search actually returned.** Uncited or made-up sources are dropped, and the reason is written to `projects.web_enrichment_note`.
+   - **Hard caps per run:** `ENRICH_WEB_MAX_PROJECTS` (25) and `ENRICH_WEB_MAX_SEARCHES` (75). At $10 per 1,000 searches plus tokens, that's at most about $1 of search fees a day.
+   - **Retries:** a project is researched once, then again after 30 days only if the GC is still unknown.
+   - **Storage:** links get `source='web'` plus the source URL, a short evidence quote and a confidence level. The drawer shows them as "Found online · verify".
+   - **Settings:** model via `ENRICH_MODEL` (default `claude-haiku-5-5`). Turn it off with `ENRICH_WEB=false`.
+
+Enrichment never overwrites or duplicates a company the permit already names. Every run is logged in `enrichment_runs`: projects, links found, searches and tokens.
+
 ## How dedupe and merge work
 
 1. **Normalize** the raw address to a building-level key. `Unit 4 - 123 Main Street West`, `4-123 MAIN ST W` and `123 Main St W, Toronto ON` all become `123 MAIN ST W`. French forms (`1250, boul. René-Lévesque Ouest` → `1250 BOUL RENE-LEVESQUE O`), civic ranges and Edmonton's `4503 - 86 STREET NW` form are handled. Units are dropped on purpose, because suppliers sell to the building.

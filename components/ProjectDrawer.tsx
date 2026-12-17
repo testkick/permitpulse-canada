@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Building2, ExternalLink, Flame, Globe, Mail, MapPin, Phone, Repeat, Star, User, X } from "lucide-react";
+import { Building2, ExternalLink, FileText, Flame, Globe, Mail, MapPin, Phone, Repeat, Search, Star, User, X } from "lucide-react";
 import { PHASE_LABEL, PRODUCT_LABEL, PRODUCTS, SCOPE_LABEL, buyWindow, primaryBuyer, type BuildPhase, type Product, type WorkScope } from "@/lib/segmentation";
 import { money } from "@/lib/format";
 import ScaleBadge from "./ScaleBadge";
@@ -14,7 +14,8 @@ interface Detail {
     raw_description: string | null; applied_date: string | null; issued_date: string | null; source_url: string | null }[];
   stakeholders: { id: number; company_name: string; contact_name: string | null; role: Role; phone: string | null;
     email: string | null; website: string | null; first_detected_permit: string | null;
-    repeat_builder_count: number; is_repeat_builder: boolean }[];
+    repeat_builder_count: number; is_repeat_builder: boolean;
+    source: "permit" | "calgary_dp" | "web"; source_url: string | null; evidence: string | null; confidence: "high" | "medium" | null }[];
   addresses: { raw_address: string; source: string; first_seen_at: string }[];
   lead: { stage: LeadStage; notes: string | null; updated_at: string } | null;
 }
@@ -194,7 +195,7 @@ export default function ProjectDrawer({ id, product, onClose, onLeadChange }: {
                   </p>
                 )}
                 {d.stakeholders.length === 0 ? (
-                  <p className="text-sm text-ink-faint">No companies identified yet. They usually appear once trade permits are filed.</p>
+                  <p className="text-sm text-ink-faint">No companies identified yet. They usually appear once trade permits or development applications are filed; larger projects are also researched online daily.</p>
                 ) : (
                   <ul className="space-y-2.5">
                     {d.stakeholders.map((s) => (
@@ -217,8 +218,17 @@ export default function ProjectDrawer({ id, product, onClose, onLeadChange }: {
                           <Field icon={Mail} value={s.email} href={s.email ? `mailto:${s.email}` : undefined} label="email" />
                           <Field icon={Globe} value={s.website} href={s.website ? `https://${s.website.replace(/^https?:\/\//, "")}` : undefined} label="website" />
                         </div>
-                        {!s.phone && !s.email && <p className="mt-1.5 pl-[23px] text-[11px] text-ink-faint">No contact details in the permit record.</p>}
-                        {s.first_detected_permit && <p className="mt-1.5 pl-[23px] text-[11px] text-ink-faint">First seen on permit {s.first_detected_permit}</p>}
+                        {!s.phone && !s.email && <p className="mt-1.5 pl-[23px] text-[11px] text-ink-faint">{s.source === "permit" ? "No contact details in the permit record." : "No contact details yet."}</p>}
+                        {s.source === "permit" && s.first_detected_permit && <p className="mt-1.5 pl-[23px] text-[11px] text-ink-faint">First seen on permit {s.first_detected_permit}</p>}
+                        {s.source !== "permit" && (
+                          <div className={`ml-[23px] mt-2 rounded-lg px-2.5 py-2 text-[11px] ${s.source === "web" ? "bg-amber-50 text-amber-900" : "bg-sky-50 text-sky-900"}`}>
+                            <div className="flex items-center gap-1.5 font-semibold">
+                              {s.source === "web" ? <><Search size={11} /> Found online{s.confidence ? ` · ${s.confidence} confidence` : ""} · verify before relying on it</> : <><FileText size={11} /> From a Calgary development application</>}
+                            </div>
+                            {s.evidence && <p className="mt-1 leading-snug opacity-90">{s.source === "web" ? `“${s.evidence}”` : s.evidence}</p>}
+                            {s.source_url && <a href={s.source_url} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 underline decoration-dotted hover:opacity-80">{(() => { try { return new URL(s.source_url).hostname.replace(/^www\./, ""); } catch { return "source"; } })()} <ExternalLink size={10} /></a>}
+                          </div>
+                        )}
                       </li>
                     ))}
                   </ul>

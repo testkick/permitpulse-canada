@@ -16,7 +16,21 @@ function makePool() {
   });
 }
 
-export const pool: Pool = global.__ppPool ?? (global.__ppPool = makePool());
+function getPool(): Pool {
+  return global.__ppPool ?? (global.__ppPool = makePool());
+}
+
+/**
+ * Created on first use, not on import, so modules that import it can be loaded (unit tests,
+ * `next build`) without a database.
+ */
+export const pool: Pool = new Proxy({} as Pool, {
+  get(_t, prop) {
+    const p = getPool();
+    const v = (p as any)[prop];
+    return typeof v === "function" ? v.bind(p) : v;
+  },
+});
 
 export async function q<T = any>(text: string, params: unknown[] = []): Promise<T[]> {
   const res = await pool.query(text, params);
