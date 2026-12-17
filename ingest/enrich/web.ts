@@ -107,10 +107,10 @@ export async function researchProject(c: Candidate, opts: { call?: ApiCall; mode
   }];
   const urls = new Set<string>();
   let searches = 0, inTok = 0, outTok = 0, finalText = "";
-  for (let turn = 0; turn < 4; turn++) {
+  for (let turn = 0; turn < 5; turn++) {
     const res = await call({
       model: opts.model ?? process.env.ENRICH_MODEL ?? "claude-haiku-5-5",
-      max_tokens: 1500,
+      max_tokens: 3000,
       system: SYSTEM,
       tools: [{
         type: "web_search_20250305", name: "web_search", max_uses: opts.maxSearches ?? 3,
