@@ -36,16 +36,16 @@ npm run ingest                    # live pull from the city APIs
 
 ## Deploy on Railway (from GitHub)
 
-One repo, two services, one Postgres.
+Live project: **permitpulse-canada** on Railway, deploying from `main` of this repo. One repo, two services, one Postgres. Service settings live in Railway (not in a `railway.json`, which would apply to both services):
 
-1. Push this repo to GitHub, then in Railway choose **New Project → Deploy from GitHub repo**. This creates the **web** service, which uses `railway.json`: build with `npm run build`, start with `npm start` (runs migrations, seeds demo data if the DB is empty, then starts Next), health check at `/api/health`.
-2. **+ New → Database → PostgreSQL** (or the PostGIS template if you want spatial indexes).
-3. On the web service, add the variable `DATABASE_URL = ${{Postgres.DATABASE_URL}}`. Then **Settings → Networking → Generate Domain**.
-4. Add a second service from the **same repo**, named **ingest**. Under **Settings → Config-as-code**, set the file path to `/railway.ingest.json`. That gives it `npm run ingest` on the cron schedule `17 10 * * *` (03:17 Pacific) with no restarts, and the process exits when the run finishes.
-5. Ingest service variables: `DATABASE_URL = ${{Postgres.DATABASE_URL}}`, plus optionally `ANTHROPIC_API_KEY`, `GEOCODER`/`MAPBOX_TOKEN`, `INGEST_CITIES`, `INGEST_LOOKBACK_DAYS`, `SOCRATA_APP_TOKEN`.
-6. When you switch to real data, set `SEED_ON_EMPTY=false` on the web service. To clear out the demo rows, run `npx tsx scripts/migrate.ts --reset` once. It drops and recreates the schema. Then let the ingest cron fill it.
+| Service | Build | Start | Other |
+|---|---|---|---|
+| **web** | `npm run build` | `npm start` (migrate → seed if empty → `next start`) | healthcheck `/api/health`, public domain |
+| **ingest** | `echo skip` | `npm run db:migrate && npm run ingest` | cron `17 10 * * *` (03:17 Pacific), restart policy NEVER |
 
-Railway variables must be attached to the specific service, not just created as shared variables, before they take effect.
+Both have `DATABASE_URL = ${{Postgres.DATABASE_URL}}`. Optional on **ingest**: `ANTHROPIC_API_KEY`, `GEOCODER` / `MAPBOX_TOKEN`, `GEOCODER_USER_AGENT`, `INGEST_CITIES`, `INGEST_LOOKBACK_DAYS`, `SOCRATA_APP_TOKEN`.
+
+Pushes to `main` redeploy both services. When you switch to real data, set `SEED_ON_EMPTY=false` on **web** and clear the demo rows once with `npx tsx scripts/migrate.ts --reset` (drops and recreates the schema), then let the ingest cron fill it.
 
 ## How dedupe and merge work
 
