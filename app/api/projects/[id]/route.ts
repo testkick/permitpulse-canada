@@ -18,6 +18,8 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
     q(`SELECT id, source, municipal_permit_number, permit_category, status, raw_description, applied_date, issued_date, source_url, created_at
        FROM permits WHERE project_id = $1 ORDER BY COALESCE(issued_date, applied_date) DESC NULLS LAST, id DESC`, [id]),
     q(`SELECT s.id, s.company_name, s.contact_name, s.role, s.phone, s.email, s.website,
+              s.enrichment_status, s.enriched_at, s.enrichment_source, s.confidence_score, s.linkedin_url, s.domain,
+              s.business_address, s.contacts_json, s.manual_fields,
               ps.updated_at, pe.municipal_permit_number AS first_detected_permit,
               ps.source, ps.source_url, ps.evidence, ps.confidence,
               COALESCE(ss.repeat_builder_count, 0) AS repeat_builder_count, COALESCE(ss.is_repeat_builder, false) AS is_repeat_builder

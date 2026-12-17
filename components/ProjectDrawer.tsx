@@ -5,6 +5,7 @@ import { PHASE_LABEL, PRODUCT_LABEL, PRODUCTS, SCOPE_LABEL, buyWindow, primaryBu
 import { money } from "@/lib/format";
 import ScaleBadge from "./ScaleBadge";
 import CopyButton from "./CopyButton";
+import StakeholderContacts, { StatusPill, type EnrichableStakeholder } from "./StakeholderContacts";
 import { ago, fmtDate, moneyFull, titleAddress } from "@/lib/format";
 import { LEAD_LABEL, ROLE_LABEL, STATUS_LABEL, type LeadStage, type Role, type Scale, type Status } from "@/lib/types";
 
@@ -12,10 +13,9 @@ interface Detail {
   project: any;
   permits: { id: number; source: string; municipal_permit_number: string; permit_category: string; status: Status | null;
     raw_description: string | null; applied_date: string | null; issued_date: string | null; source_url: string | null }[];
-  stakeholders: { id: number; company_name: string; contact_name: string | null; role: Role; phone: string | null;
-    email: string | null; website: string | null; first_detected_permit: string | null;
+  stakeholders: (EnrichableStakeholder & { role: Role; first_detected_permit: string | null;
     repeat_builder_count: number; is_repeat_builder: boolean;
-    source: "permit" | "calgary_dp" | "web"; source_url: string | null; evidence: string | null; confidence: "high" | "medium" | null }[];
+    source: "permit" | "calgary_dp" | "web"; source_url: string | null; evidence: string | null; confidence: "high" | "medium" | null })[];
   addresses: { raw_address: string; source: string; first_seen_at: string }[];
   lead: { stage: LeadStage; notes: string | null; updated_at: string } | null;
 }
@@ -210,15 +210,10 @@ export default function ProjectDrawer({ id, product, onClose, onLeadChange }: {
                             {buyer?.stakeholder?.id === s.id && <span className="inline-flex items-center gap-1 rounded-md bg-orange-500 px-2 py-0.5 text-[11px] font-semibold text-white"><Star size={11} />Primary buyer</span>}
                             {s.is_repeat_builder && <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700" title={`${s.repeat_builder_count} projects in the past 12 months`}><Repeat size={11} />Repeat builder · {s.repeat_builder_count}</span>}
                             <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">{ROLE_LABEL[s.role]}</span>
+                            <StatusPill status={s.enrichment_status ?? "pending"} score={s.confidence_score} />
                           </div>
                         </div>
-                        <div className="mt-2 grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-x-4 gap-y-1 pl-[23px]">
-                          <Field icon={User} value={s.contact_name} label="contact name" />
-                          <Field icon={Phone} value={s.phone} href={s.phone ? `tel:${s.phone.replace(/[^\d+]/g, "")}` : undefined} label="phone" />
-                          <Field icon={Mail} value={s.email} href={s.email ? `mailto:${s.email}` : undefined} label="email" />
-                          <Field icon={Globe} value={s.website} href={s.website ? `https://${s.website.replace(/^https?:\/\//, "")}` : undefined} label="website" />
-                        </div>
-                        {!s.phone && !s.email && <p className="mt-1.5 pl-[23px] text-[11px] text-ink-faint">{s.source === "permit" ? "No contact details in the permit record." : "No contact details yet."}</p>}
+                        <StakeholderContacts s={s} onUpdate={(next) => setD((prev) => prev ? { ...prev, stakeholders: prev.stakeholders.map((x) => (x.id === s.id ? { ...x, ...next } : x)) } : prev)} />
                         {s.source === "permit" && s.first_detected_permit && <p className="mt-1.5 pl-[23px] text-[11px] text-ink-faint">First seen on permit {s.first_detected_permit}</p>}
                         {s.source !== "permit" && (
                           <div className={`ml-[23px] mt-2 rounded-lg px-2.5 py-2 text-[11px] ${s.source === "web" ? "bg-amber-50 text-amber-900" : "bg-sky-50 text-sky-900"}`}>

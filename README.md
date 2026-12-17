@@ -83,6 +83,30 @@ Runs at the end of every live ingest, after segmentation:
 
 Enrichment never overwrites or duplicates a company the permit already names. Every run is logged in `enrichment_runs`: projects, links found, searches and tokens.
 
+## Contact enrichment (company → website/phone → decision-makers)
+
+`lib/enrichment.ts`: a waterfall that runs when someone clicks **Find Contact** in the project drawer (`POST /api/stakeholders/:id/enrich`), or in batches (`POST /api/stakeholders/enrich-batch`: up to 10 pending stakeholders, repeat builders first).
+
+| Step | Provider | Key | Cost |
+|---|---|---|---|
+| 0. Cache / dedupe | Own DB: 30-day cache per stakeholder; same company (normalized name + city) already enriched under another record gets copied | none | free |
+| 1. Company lookup | Google Places Text Search (website, phone, address) | `GOOGLE_PLACES_API_KEY` | 1,000 free calls/month (Enterprise SKU), then paid |
+| 1b. Fallback | Claude + web search (domain only; must be a URL the search returned) | `ANTHROPIC_API_KEY` | ~2¢/company; `ENRICH_CLAUDE_FALLBACK=false` to disable |
+| 2. Company website | Homepage + contact/about/team pages; respects robots.txt; on-domain emails, phones, LinkedIn company page | none | free |
+| 3. Decision-makers | Hunter domain search, then Apollo search + reveal (reveals capped by `ENRICH_APOLLO_MAX_REVEALS`, default 2) | `HUNTER_API_KEY`, `APOLLO_API_KEY` | Hunter free: 50 credits/month; Apollo: free plan credits |
+
+Contacts are ranked by the role's priority titles (e.g. GC: Estimator, Project Manager, Owner, President, Purchasing). Up to 3 people are kept, people whose titles don't match are dropped, and up to 2 role inboxes (estimating@, info@) are kept too. Results go into `stakeholders.contacts_json` with `enrichment_status`, `confidence_score`, `domain`, `linkedin_url` and `business_address`. Every attempt is logged in `contact_enrichment_log`.
+
+**Protections**
+- **Hand edits win:** fields edited by hand (`PATCH /api/stakeholders/:id`) are recorded in `manual_fields` and never overwritten.
+- **One run at a time** per stakeholder.
+- **Daily cap** on runs that call paid providers: `ENRICH_CONTACT_DAILY_LIMIT`, default 50.
+- **Write access:** write endpoints only accept requests from the site itself (same Origin) or with `x-admin-token: $ADMIN_TOKEN`.
+- **Site password:** set `APP_PASSWORD` to put the whole site behind a password. Recommended, because this stores people's work emails and phone numbers.
+- **No LinkedIn scraping:** profile links only come from the providers.
+
+**Outreach:** Canada's anti-spam law (CASL) applies to commercial email. Contact details published on a company's site without a "no solicitation" notice generally allow role-relevant messages under implied consent; bought lists don't. Keep an unsubscribe in every message.
+
 ## How dedupe and merge work
 
 1. **Normalize** the raw address to a building-level key. `Unit 4 - 123 Main Street West`, `4-123 MAIN ST W` and `123 Main St W, Toronto ON` all become `123 MAIN ST W`. French forms (`1250, boul. René-Lévesque Ouest` → `1250 BOUL RENE-LEVESQUE O`), civic ranges and Edmonton's `4503 - 86 STREET NW` form are handled. Units are dropped on purpose, because suppliers sell to the building.
