@@ -1,0 +1,50 @@
+[
+ {
+  "row_id": "E-1",
+  "permit_number": "512345678-002",
+  "address": "10155 102 ST NW",
+  "job_category": "Commercial Final",
+  "work_type": "(01) New",
+  "building_type": "Apartment Condos (310)",
+  "job_description": "New 25 storey apartment building with 280 dwelling units.",
+  "construction_value": 98000000,
+  "floor_area": 290000,
+  "units_added": 280,
+  "latitude": 53.544,
+  "longitude": -113.495,
+  "__days_ago_permit_date": 180,
+  "__days_ago_issue_date": 3
+ },
+ {
+  "row_id": "E-2",
+  "permit_number": "512398811-001",
+  "address": "4503 - 86 STREET NW",
+  "job_category": "House Combination",
+  "work_type": "(03) Exterior Alterations",
+  "building_type": "Single Detached House (110)",
+  "job_description": "Rear addition and interior alterations to single detached house.",
+  "construction_value": 210000,
+  "floor_area": 600,
+  "units_added": 0,
+  "latitude": 53.485,
+  "longitude": -113.459,
+  "__days_ago_permit_date": 30,
+  "__days_ago_issue_date": 6
+ },
+ {
+  "row_id": "E-3",
+  "permit_number": "512401020-001",
+  "address": "11810 95 ST NW",
+  "job_category": "Row House Combination",
+  "work_type": "(01) New",
+  "building_type": "Row House (330)",
+  "job_description": "New 8 unit row house with basement suites.",
+  "construction_value": 2400000,
+  "floor_area": 9800,
+  "units_added": 8,
+  "latitude": 53.571,
+  "longitude": -113.485,
+  "__days_ago_permit_date": 60,
+  "__days_ago_issue_date": 10
+ }
+]

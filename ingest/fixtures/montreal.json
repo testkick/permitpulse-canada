@@ -1,0 +1,114 @@
+[
+ {
+  "id_permis": "3002914560",
+  "no_demande": "3002914559",
+  "emplacement": "1450, rue Peel",
+  "arrondissement": "Ville-Marie",
+  "description_type_demande": "Construction",
+  "description_type_batiment": "Habitation",
+  "description_categorie_batiment": "Mixte",
+  "nature_travaux": "Construction d'un bâtiment de 38 étages à usage mixte comprenant 420 logements et commerces au rez-de-chaussée. Architecte: Atelier Delorme Architectes Inc.",
+  "nb_logements": 420,
+  "cout_permis_estime": 240000000,
+  "latitude": 45.4995,
+  "longitude": -73.5745,
+  "__days_ago_date_debut": 300,
+  "__days_ago_date_emission": 7,
+  "__contacts": [
+   {
+    "name": "Atelier Delorme Architectes Inc.",
+    "role": "architect",
+    "contact_name": "Julien Delorme",
+    "phone": "(514) 555-0188",
+    "email": "info@atelierdelorme.example",
+    "website": "atelierdelorme.example"
+   },
+   {
+    "name": "Constructions Mont-Royal Ltée",
+    "role": "general_contractor",
+    "contact_name": "Isabelle Gagnon",
+    "phone": "(514) 555-0141",
+    "email": "soumissions@cmr-construction.example",
+    "website": "cmr-construction.example"
+   }
+  ]
+ },
+ {
+  "id_permis": "3003011287",
+  "no_demande": "3003011286",
+  "emplacement": "4500 rue Saint-Denis",
+  "arrondissement": "Le Plateau-Mont-Royal",
+  "description_type_demande": "Transformation",
+  "description_type_batiment": "Habitation",
+  "nature_travaux": "Rénovation intérieure complète d'un triplex, 3 logements: cuisines, salles de bain et planchers.",
+  "nb_logements": 3,
+  "cout_permis_estime": 280000,
+  "latitude": 45.525,
+  "longitude": -73.583,
+  "__days_ago_date_debut": 25,
+  "__days_ago_date_emission": 4
+ },
+ {
+  "id_permis": "3002988012",
+  "no_demande": "3002988011",
+  "emplacement": "7020 avenue Christophe-Colomb",
+  "arrondissement": "Rosemont–La Petite-Patrie",
+  "description_type_demande": "Construction",
+  "description_type_batiment": "Habitation",
+  "nature_travaux": "Construction d'une maison unifamiliale isolée de 2 étages avec sous-sol. Entrepreneur général: Habitations Bellechasse Inc.",
+  "nb_logements": 1,
+  "cout_permis_estime": 950000,
+  "latitude": 45.539,
+  "longitude": -73.617,
+  "__days_ago_date_debut": 60,
+  "__days_ago_date_emission": 13,
+  "__contacts": [
+   {
+    "name": "Habitations Bellechasse Inc.",
+    "role": "general_contractor",
+    "contact_name": "Marc-André Roy",
+    "phone": "(514) 555-0122",
+    "email": "info@bellechasse.example",
+    "website": "bellechasse.example"
+   }
+  ]
+ },
+ {
+  "id_permis": "3003040551",
+  "no_demande": "3003040550",
+  "emplacement": "1275, boul. René-Lévesque Ouest",
+  "arrondissement": "Ville-Marie",
+  "description_type_demande": "Transformation",
+  "description_type_batiment": "Bureaux",
+  "nature_travaux": "Réaménagement des bureaux, étages 12 à 15, nouvelles cloisons, plafonds et revêtements de sol. Entrepreneur général: Groupe Maisonneuve Construction Inc.",
+  "cout_permis_estime": 6500000,
+  "latitude": 45.498,
+  "longitude": -73.5705,
+  "__days_ago_date_debut": 14,
+  "__days_ago_date_emission": 1,
+  "__contacts": [
+   {
+    "name": "Groupe Maisonneuve Construction Inc.",
+    "role": "general_contractor",
+    "contact_name": "Sophie Lavoie",
+    "phone": "(514) 555-0166",
+    "email": "slavoie@groupemaisonneuve.example",
+    "website": "groupemaisonneuve.example"
+   }
+  ]
+ },
+ {
+  "id_permis": "3002950034",
+  "no_demande": "3002950033",
+  "emplacement": "3100 rue Ontario Est",
+  "arrondissement": "Mercier–Hochelaga-Maisonneuve",
+  "description_type_demande": "Démolition",
+  "description_type_batiment": "Commerce",
+  "nature_travaux": "Démolition d'un bâtiment commercial d'un étage en vue d'un projet résidentiel.",
+  "cout_permis_estime": 120000,
+  "latitude": 45.544,
+  "longitude": -73.544,
+  "__days_ago_date_debut": 50,
+  "__days_ago_date_emission": 22
+ }
+]

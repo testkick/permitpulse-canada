@@ -1,0 +1,268 @@
+[
+ {
+  "PERMIT_NUM": "26 104512 BLD",
+  "PERMIT_TYPE": "New Building",
+  "STRUCTURE_TYPE": "Apartment Building",
+  "WORK": "New Building",
+  "STREET_NUM": "455",
+  "STREET_NAME": "KING",
+  "STREET_TYPE": "ST",
+  "STREET_DIRECTION": "W",
+  "POSTAL": "M5V",
+  "STATUS": "Permit Issued",
+  "DESCRIPTION": "Proposed 32 storey mixed-use residential tower with 410 dwelling units, ground floor retail and 3 levels of underground parking. Architect: Halden + Rowe Architects Inc.",
+  "PROPOSED_USE": "Apartment Building / Retail",
+  "DWELLING_UNITS_CREATED": 410,
+  "EST_CONST_COST": 185000000,
+  "BUILDER_NAME": "Northline Builders Inc.",
+  "__days_ago_APPLICATION_DATE": 210,
+  "__days_ago_ISSUED_DATE": 3,
+  "LATITUDE": 43.6448,
+  "LONGITUDE": -79.3958,
+  "__contacts": [
+   {
+    "name": "Northline Builders Inc.",
+    "role": "general_contractor",
+    "contact_name": "Priya Nand",
+    "phone": "(416) 555-0142",
+    "email": "estimating@northlinebuilders.example",
+    "website": "northlinebuilders.example"
+   },
+   {
+    "name": "Halden + Rowe Architects Inc.",
+    "role": "architect",
+    "contact_name": "Marcus Halden",
+    "phone": "(416) 555-0187",
+    "email": "info@haldenrowe.example",
+    "website": "haldenrowe.example"
+   }
+  ]
+ },
+ {
+  "PERMIT_NUM": "26 104512 MS",
+  "PERMIT_TYPE": "Mechanical(MS)",
+  "STRUCTURE_TYPE": "Apartment Building",
+  "WORK": "Multiple Projects",
+  "STREET_NUM": "455",
+  "STREET_NAME": "King Street",
+  "STREET_TYPE": "",
+  "STREET_DIRECTION": "West",
+  "POSTAL": "M5V",
+  "STATUS": "Inspection",
+  "DESCRIPTION": "HVAC and ventilation for new residential tower. Mechanical contractor: Arcadia Mechanical Ltd.",
+  "__days_ago_APPLICATION_DATE": 40,
+  "__days_ago_ISSUED_DATE": 2,
+  "LATITUDE": 43.6448,
+  "LONGITUDE": -79.3958,
+  "__contacts": [
+   {
+    "name": "Arcadia Mechanical Ltd.",
+    "role": "sub_mechanical",
+    "contact_name": "Dev Sharma",
+    "phone": "(905) 555-0116",
+    "email": "bids@arcadiamech.example",
+    "website": "arcadiamech.example"
+   }
+  ]
+ },
+ {
+  "PERMIT_NUM": "26 104512 PS",
+  "PERMIT_TYPE": "Plumbing(PS)",
+  "STRUCTURE_TYPE": "Apartment Building",
+  "WORK": "New Building",
+  "STREET_NUM": "Unit 1 - 455",
+  "STREET_NAME": "King",
+  "STREET_TYPE": "Street",
+  "STREET_DIRECTION": "W",
+  "POSTAL": "M5V",
+  "STATUS": "Under Review",
+  "DESCRIPTION": "Plumbing and drains for 410 unit residential tower. Plumbing contractor: Bayview Plumbing Co.",
+  "__days_ago_APPLICATION_DATE": 1,
+  "LATITUDE": 43.6448,
+  "LONGITUDE": -79.3958
+ },
+ {
+  "PERMIT_NUM": "26 118830 BLD",
+  "PERMIT_TYPE": "Additions/Alterations",
+  "STRUCTURE_TYPE": "SFD - Detached",
+  "WORK": "Addition to Building",
+  "STREET_NUM": "142",
+  "STREET_NAME": "GALLEY",
+  "STREET_TYPE": "AVE",
+  "STREET_DIRECTION": "",
+  "POSTAL": "M6R",
+  "STATUS": "Under Review",
+  "DESCRIPTION": "Interior alterations and rear 2 storey addition to existing single family dwelling. Designer: Studio Fenwick Design",
+  "PROPOSED_USE": "Single Family",
+  "EST_CONST_COST": 420000,
+  "__days_ago_APPLICATION_DATE": 5,
+  "LATITUDE": 43.6418,
+  "LONGITUDE": -79.4463,
+  "__contacts": [
+   {
+    "name": "Studio Fenwick Design",
+    "role": "designer",
+    "contact_name": "Alina Fenwick",
+    "phone": "(647) 555-0133",
+    "email": "hello@studiofenwick.example",
+    "website": "studiofenwick.example"
+   }
+  ]
+ },
+ {
+  "PERMIT_NUM": "26 121907 BLD",
+  "PERMIT_TYPE": "New Building",
+  "STRUCTURE_TYPE": "Apartment Building",
+  "WORK": "New Building",
+  "STREET_NUM": "1871",
+  "STREET_NAME": "DANFORTH",
+  "STREET_TYPE": "AVE",
+  "STREET_DIRECTION": "",
+  "POSTAL": "M4C",
+  "STATUS": "Application Received",
+  "DESCRIPTION": "Construct new 4 storey apartment building with 18 rental dwelling units. Architect: Laneway Lab Architecture",
+  "PROPOSED_USE": "Apartment Building",
+  "DWELLING_UNITS_CREATED": 18,
+  "EST_CONST_COST": 9500000,
+  "BUILDER_NAME": "Greenwood Construction Ltd.",
+  "__days_ago_APPLICATION_DATE": 12,
+  "LATITUDE": 43.6852,
+  "LONGITUDE": -79.3155,
+  "__contacts": [
+   {
+    "name": "Greenwood Construction Ltd.",
+    "role": "general_contractor",
+    "contact_name": "Tom Okafor",
+    "phone": "(416) 555-0158",
+    "email": "tom@greenwoodconstruction.example",
+    "website": "greenwoodconstruction.example"
+   }
+  ]
+ },
+ {
+  "PERMIT_NUM": "26 121907 PS",
+  "PERMIT_TYPE": "Plumbing(PS)",
+  "STRUCTURE_TYPE": "Apartment Building",
+  "WORK": "New Building",
+  "STREET_NUM": "1871",
+  "STREET_NAME": "DANFORTH AVENUE",
+  "STREET_TYPE": "",
+  "STREET_DIRECTION": "",
+  "POSTAL": "M4C",
+  "STATUS": "Application Received",
+  "DESCRIPTION": "Plumbing for 18 unit apartment building",
+  "__days_ago_APPLICATION_DATE": 9,
+  "LATITUDE": 43.6852,
+  "LONGITUDE": -79.3155
+ },
+ {
+  "PERMIT_NUM": "25 287114 BLD",
+  "PERMIT_TYPE": "New Building",
+  "STRUCTURE_TYPE": "Apartment Building",
+  "WORK": "New Building",
+  "STREET_NUM": "3450",
+  "STREET_NAME": "DUNDAS",
+  "STREET_TYPE": "ST",
+  "STREET_DIRECTION": "W",
+  "POSTAL": "M6S",
+  "STATUS": "Examination",
+  "DESCRIPTION": "Proposed 12 storey rental apartment building with 220 dwelling units and 2 levels below grade parking.",
+  "PROPOSED_USE": "Apartment Building",
+  "DWELLING_UNITS_CREATED": 220,
+  "EST_CONST_COST": 96000000,
+  "BUILDER_NAME": "Humber Ridge Developments Inc.",
+  "__days_ago_APPLICATION_DATE": 95,
+  "LATITUDE": 43.6655,
+  "LONGITUDE": -79.487,
+  "__contacts": [
+   {
+    "name": "Humber Ridge Developments Inc.",
+    "role": "owner",
+    "contact_name": "Sofia Marchetti",
+    "phone": "(416) 555-0171",
+    "email": "development@humberridge.example",
+    "website": "humberridge.example"
+   }
+  ]
+ },
+ {
+  "PERMIT_NUM": "26 109921 DEM",
+  "PERMIT_TYPE": "Demolition Folder (DM)",
+  "STRUCTURE_TYPE": "SFD - Detached",
+  "WORK": "Demolition",
+  "STREET_NUM": "61",
+  "STREET_NAME": "GLENWOOD",
+  "STREET_TYPE": "CRES",
+  "STREET_DIRECTION": "",
+  "POSTAL": "M4B",
+  "STATUS": "Closed",
+  "DESCRIPTION": "Demolish existing 1 storey single family dwelling",
+  "EST_CONST_COST": 35000,
+  "__days_ago_APPLICATION_DATE": 80,
+  "__days_ago_ISSUED_DATE": 60,
+  "LATITUDE": 43.7062,
+  "LONGITUDE": -79.3075
+ },
+ {
+  "PERMIT_NUM": "26 109925 BLD",
+  "PERMIT_TYPE": "New Houses",
+  "STRUCTURE_TYPE": "SFD - Detached",
+  "WORK": "New Building",
+  "STREET_NUM": "61",
+  "STREET_NAME": "Glenwood Crescent",
+  "STREET_TYPE": "",
+  "STREET_DIRECTION": "",
+  "POSTAL": "M4B",
+  "STATUS": "Permit Issued",
+  "DESCRIPTION": "Construct new 2 storey single family dwelling with finished basement and integral garage.",
+  "PROPOSED_USE": "Single Family",
+  "DWELLING_UNITS_CREATED": 1,
+  "EST_CONST_COST": 1400000,
+  "BUILDER_NAME": "Parkview Custom Homes",
+  "__days_ago_APPLICATION_DATE": 78,
+  "__days_ago_ISSUED_DATE": 6,
+  "LATITUDE": 43.7062,
+  "LONGITUDE": -79.3075,
+  "__contacts": [
+   {
+    "name": "Parkview Custom Homes",
+    "role": "general_contractor",
+    "contact_name": "Leo Brandt",
+    "phone": "(416) 555-0124",
+    "email": "leo@parkviewhomes.example",
+    "website": "parkviewhomes.example"
+   }
+  ]
+ },
+ {
+  "PERMIT_NUM": "26 113340 BLD",
+  "PERMIT_TYPE": "Additions/Alterations",
+  "STRUCTURE_TYPE": "Multiple Unit Building",
+  "WORK": "Interior Alterations",
+  "STREET_NUM": "212",
+  "STREET_NAME": "DOVERCOURT",
+  "STREET_TYPE": "RD",
+  "STREET_DIRECTION": "",
+  "POSTAL": "M6J",
+  "STATUS": "Permit Issued",
+  "DESCRIPTION": "Interior alterations to convert existing house to fourplex, 4 dwelling units total.",
+  "PROPOSED_USE": "Fourplex",
+  "DWELLING_UNITS_CREATED": 3,
+  "EST_CONST_COST": 650000,
+  "BUILDER_NAME": "Ossington Renovation Group",
+  "__days_ago_APPLICATION_DATE": 60,
+  "__days_ago_ISSUED_DATE": 18,
+  "LATITUDE": 43.6489,
+  "LONGITUDE": -79.422,
+  "__contacts": [
+   {
+    "name": "Ossington Renovation Group",
+    "role": "general_contractor",
+    "contact_name": "Mira Kowalski",
+    "phone": "(647) 555-0109",
+    "email": "mira@ossingtonreno.example",
+    "website": "ossingtonreno.example"
+   }
+  ]
+ }
+]

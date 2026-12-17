@@ -1,0 +1,219 @@
+[
+ {
+  "permitnumber": "BP-2026-04112",
+  "typeofwork": "New Building",
+  "address": "1280 W Pender St, Vancouver, BC V6E 2S9",
+  "projectdescription": "To construct a new 41-storey residential building with 362 dwelling units over 6 levels of underground parking. Architect: Kestrel Lane Architecture Ltd.",
+  "projectvalue": 210000000,
+  "specificusecategory": [
+   "Multiple Dwelling"
+  ],
+  "propertyuse": [
+   "Dwelling Uses"
+  ],
+  "buildingcontractor": "Coastal Spire Construction Ltd.",
+  "applicant": "Kestrel Lane Architecture Ltd.",
+  "applicantrole": "architect",
+  "dwellingunits": 362,
+  "__days_ago_permitnumbercreateddate": 320,
+  "__days_ago_issuedate": 4,
+  "geo_point_2d": {
+   "lat": 49.2885,
+   "lon": -123.124
+  },
+  "__contacts": [
+   {
+    "name": "Coastal Spire Construction Ltd.",
+    "role": "general_contractor",
+    "contact_name": "Owen Takeda",
+    "phone": "(604) 555-0190",
+    "email": "precon@coastalspire.example",
+    "website": "coastalspire.example"
+   },
+   {
+    "name": "Kestrel Lane Architecture Ltd.",
+    "role": "architect",
+    "contact_name": "Hanna Lindqvist",
+    "phone": "(604) 555-0162",
+    "email": "studio@kestrellane.example",
+    "website": "kestrellane.example"
+   }
+  ]
+ },
+ {
+  "permitnumber": "EP-2026-11873",
+  "typeofwork": "Addition / Alteration",
+  "address": "Unit 100 - 1280 West Pender Street",
+  "projectdescription": "Electrical: temporary construction power and service for new residential tower. Electrical contractor: Lumen Pacific Electric Ltd.",
+  "projectvalue": 0,
+  "buildingcontractor": "Lumen Pacific Electric Ltd.",
+  "__days_ago_permitnumbercreateddate": 6,
+  "__days_ago_issuedate": 1,
+  "geo_point_2d": {
+   "lat": 49.2885,
+   "lon": -123.124
+  },
+  "__contacts": [
+   {
+    "name": "Lumen Pacific Electric Ltd.",
+    "role": "sub_electrical",
+    "contact_name": "Raj Gill",
+    "phone": "(604) 555-0145",
+    "email": "estimating@lumenpacific.example",
+    "website": "lumenpacific.example"
+   }
+  ]
+ },
+ {
+  "permitnumber": "BP-2026-03391",
+  "typeofwork": "New Building",
+  "address": "3368 W 37th Ave",
+  "projectdescription": "To construct a new single family dwelling with secondary suite and detached garage.",
+  "projectvalue": 1900000,
+  "specificusecategory": [
+   "Single Detached House w/Sec Suite"
+  ],
+  "buildingcontractor": "Kerrisdale Custom Homes Ltd.",
+  "dwellingunits": 2,
+  "__days_ago_permitnumbercreateddate": 150,
+  "__days_ago_issuedate": 9,
+  "geo_point_2d": {
+   "lat": 49.239,
+   "lon": -123.179
+  },
+  "__contacts": [
+   {
+    "name": "Kerrisdale Custom Homes Ltd.",
+    "role": "general_contractor",
+    "contact_name": "Ben Fraser",
+    "phone": "(604) 555-0118",
+    "email": "office@kerrisdalehomes.example",
+    "website": "kerrisdalehomes.example"
+   }
+  ]
+ },
+ {
+  "permitnumber": "BP-2026-05540",
+  "typeofwork": "New Building",
+  "address": "2475 E 8th Ave",
+  "projectdescription": "New 6-unit multiplex in two buildings with lock-off suites. Designer: Tidewater Residential Design",
+  "projectvalue": 3200000,
+  "specificusecategory": [
+   "Multiple Dwelling"
+  ],
+  "dwellingunits": 6,
+  "buildingcontractor": "Renfrew Build Co.",
+  "__days_ago_permitnumbercreateddate": 120,
+  "__days_ago_issuedate": 2,
+  "geo_point_2d": {
+   "lat": 49.264,
+   "lon": -123.057
+  },
+  "__contacts": [
+   {
+    "name": "Tidewater Residential Design",
+    "role": "designer",
+    "contact_name": "Chloe Ng",
+    "phone": "(604) 555-0137",
+    "email": "chloe@tidewaterdesign.example",
+    "website": "tidewaterdesign.example"
+   }
+  ]
+ },
+ {
+  "permitnumber": "BP-2026-06021",
+  "typeofwork": "Addition / Alteration",
+  "address": "1955 W 4th Ave",
+  "projectdescription": "Tenant improvement to ground floor retail and 2nd floor office space, new storefront.",
+  "projectvalue": 1100000,
+  "specificusecategory": [
+   "Retail Store",
+   "General Office"
+  ],
+  "buildingcontractor": "Kitsilano Interiors Group Inc.",
+  "__days_ago_permitnumbercreateddate": 45,
+  "__days_ago_issuedate": 15,
+  "geo_point_2d": {
+   "lat": 49.268,
+   "lon": -123.148
+  }
+ },
+ {
+  "permitnumber": "BP-2025-09914",
+  "typeofwork": "New Building",
+  "address": "4189 Main St",
+  "projectdescription": "New 6-storey mixed-use building with 86 secured rental units and ground floor retail.",
+  "projectvalue": 38000000,
+  "specificusecategory": [
+   "Multiple Dwelling",
+   "Retail Store"
+  ],
+  "dwellingunits": 86,
+  "buildingcontractor": "Mount Pleasant Construction Ltd.",
+  "__days_ago_permitnumbercreateddate": 260,
+  "__days_ago_issuedate": 30,
+  "geo_point_2d": {
+   "lat": 49.2475,
+   "lon": -123.101
+  },
+  "__contacts": [
+   {
+    "name": "Mount Pleasant Construction Ltd.",
+    "role": "general_contractor",
+    "contact_name": "Gwen Halloran",
+    "phone": "(604) 555-0176",
+    "email": "bids@mpconstruction.example",
+    "website": "mpconstruction.example"
+   }
+  ]
+ },
+ {
+  "permitnumber": "PP-2026-02288",
+  "typeofwork": "Addition / Alteration",
+  "address": "4189 MAIN STREET",
+  "projectdescription": "Plumbing: rough-in for 86 unit rental building. Plumbing contractor: Fraser Valley Plumbing & Heating Ltd.",
+  "projectvalue": 0,
+  "__days_ago_permitnumbercreateddate": 8,
+  "__days_ago_issuedate": 3,
+  "geo_point_2d": {
+   "lat": 49.2475,
+   "lon": -123.101
+  },
+  "__contacts": [
+   {
+    "name": "Fraser Valley Plumbing & Heating Ltd.",
+    "role": "sub_plumbing",
+    "contact_name": "Sam Dhillon",
+    "phone": "(604) 555-0151",
+    "email": "service@fvplumbing.example",
+    "website": "fvplumbing.example"
+   }
+  ]
+ },
+ {
+  "permitnumber": "BP-2026-07702",
+  "typeofwork": "Addition / Alteration",
+  "address": "5836 Elm St",
+  "projectdescription": "Interior renovation and rear addition to existing one-family dwelling, new kitchen and baths. Designer: Elm & Oak Design Studio",
+  "projectvalue": 380000,
+  "specificusecategory": [
+   "Single Detached House"
+  ],
+  "__days_ago_permitnumbercreateddate": 20,
+  "__days_ago_issuedate": 0,
+  "geo_point_2d": {
+   "lat": 49.231,
+   "lon": -123.156
+  },
+  "__contacts": [
+   {
+    "name": "Elm & Oak Design Studio",
+    "role": "designer",
+    "contact_name": "Nora Elm",
+    "phone": "(604) 555-0128",
+    "email": "nora@elmandoak.example",
+    "website": "elmandoak.example"
+   }
+  ]
+ }
+]

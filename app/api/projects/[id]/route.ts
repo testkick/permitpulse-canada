@@ -1,0 +1,27 @@
+import { NextResponse } from "next/server";
+import { q } from "@/lib/db";
+import { currentUserId } from "@/lib/user";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(_req: Request, { params }: { params: { id: string } }) {
+  const id = Number(params.id);
+  if (!Number.isInteger(id)) return NextResponse.json({ error: "bad id" }, { status: 400 });
+  const [project] = await q(
+    `SELECT *, declared_value_cad::float8 AS declared_value_cad, floor_area_sqm::float8 AS floor_area_sqm,
+            (now()::date - last_updated_at::date) AS days_since_update FROM projects WHERE id = $1`, [id]);
+  if (!project) return NextResponse.json({ error: "not found" }, { status: 404 });
+  const [permits, stakeholders, addresses, lead] = await Promise.all([
+    q(`SELECT id, source, municipal_permit_number, permit_category, status, raw_description, applied_date, issued_date, source_url, created_at
+       FROM permits WHERE project_id = $1 ORDER BY COALESCE(issued_date, applied_date) DESC NULLS LAST, id DESC`, [id]),
+    q(`SELECT s.id, s.company_name, s.contact_name, s.role, s.phone, s.email, s.website,
+              ps.updated_at, pe.municipal_permit_number AS first_detected_permit
+       FROM project_stakeholders ps JOIN stakeholders s ON s.id = ps.stakeholder_id
+       LEFT JOIN permits pe ON pe.id = ps.first_detected_permit_id
+       WHERE ps.project_id = $1
+       ORDER BY array_position(ARRAY['owner','architect','designer','general_contractor','sub_electrical','sub_mechanical','sub_plumbing']::stakeholder_role[], s.role)`, [id]),
+    q(`SELECT raw_address, source, first_seen_at FROM project_addresses WHERE project_id = $1 ORDER BY first_seen_at`, [id]),
+    q(`SELECT stage, notes, updated_at FROM leads_tracking WHERE project_id = $1 AND user_id = $2`, [id, currentUserId()]),
+  ]);
+  return NextResponse.json({ project, permits, stakeholders, addresses, lead: lead[0] ?? null });
+}

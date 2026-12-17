@@ -1,0 +1,187 @@
+[
+ {
+  "permitnum": "BP2026-08811",
+  "statuscurrent": "Issued Permit",
+  "permittype": "Commercial / Multi Family Project",
+  "workclassgroup": "New",
+  "permitclassmapped": "Residential",
+  "permitclass": "Apartment",
+  "description": "New 30-storey residential tower with 312 units and 4 levels of parkade.",
+  "contractorname": "Bow River Builders Inc.",
+  "applicantname": "Prairie Forge Architects Ltd.",
+  "housingunits": 312,
+  "estprojectcost": 145000000,
+  "totalsqft": 310000,
+  "originaladdress": "310 9 AV SW",
+  "latitude": 51.0447,
+  "longitude": -114.067,
+  "__days_ago_applieddate": 240,
+  "__days_ago_issueddate": 5,
+  "__contacts": [
+   {
+    "name": "Bow River Builders Inc.",
+    "role": "general_contractor",
+    "contact_name": "Kyle Brennan",
+    "phone": "(403) 555-0193",
+    "email": "estimating@bowriverbuilders.example",
+    "website": "bowriverbuilders.example"
+   },
+   {
+    "name": "Prairie Forge Architects Ltd.",
+    "role": "architect",
+    "contact_name": "Lena Moss",
+    "phone": "(403) 555-0164",
+    "email": "lena@prairieforge.example",
+    "website": "prairieforge.example"
+   }
+  ]
+ },
+ {
+  "permitnum": "EL2026-14402",
+  "statuscurrent": "Issued Permit",
+  "permittype": "Electrical Permit",
+  "workclassgroup": "New",
+  "permitclassmapped": "Residential",
+  "description": "Electrical service and distribution for new residential tower.",
+  "contractorname": "Chinook Electric Ltd.",
+  "originaladdress": "310 9 AVENUE SW",
+  "latitude": 51.0447,
+  "longitude": -114.067,
+  "__days_ago_applieddate": 10,
+  "__days_ago_issueddate": 1,
+  "__contacts": [
+   {
+    "name": "Chinook Electric Ltd.",
+    "role": "sub_electrical",
+    "contact_name": "Ahmed Rahimi",
+    "phone": "(403) 555-0112",
+    "email": "quotes@chinookelectric.example",
+    "website": "chinookelectric.example"
+   }
+  ]
+ },
+ {
+  "permitnum": "BP2026-07120",
+  "statuscurrent": "Issued Permit",
+  "permittype": "Residential Improvement Project",
+  "workclassgroup": "New",
+  "permitclassmapped": "Residential",
+  "permitclass": "Single Family House",
+  "description": "New single detached house with legal basement suite.",
+  "contractorname": "Marda Loop Homes Ltd.",
+  "housingunits": 2,
+  "estprojectcost": 1100000,
+  "totalsqft": 3100,
+  "originaladdress": "2416 33 AV SW",
+  "latitude": 51.025,
+  "longitude": -114.11,
+  "__days_ago_applieddate": 110,
+  "__days_ago_issueddate": 11,
+  "__contacts": [
+   {
+    "name": "Marda Loop Homes Ltd.",
+    "role": "general_contractor",
+    "contact_name": "Jess Whitford",
+    "phone": "(403) 555-0147",
+    "email": "jess@mardaloophomes.example",
+    "website": "mardaloophomes.example"
+   }
+  ]
+ },
+ {
+  "permitnum": "BP2026-09934",
+  "statuscurrent": "Application Review",
+  "permittype": "Commercial / Multi Family Project",
+  "workclassgroup": "New",
+  "permitclassmapped": "Non-Residential",
+  "permitclass": "Warehouse",
+  "description": "New single storey industrial warehouse building with office mezzanine.",
+  "applicantname": "Foothills Industrial Construction Inc.",
+  "estprojectcost": 22000000,
+  "totalsqft": 180000,
+  "originaladdress": "8920 BLACKFOOT TR SE",
+  "latitude": 50.979,
+  "longitude": -114.04,
+  "__days_ago_applieddate": 4,
+  "__contacts": [
+   {
+    "name": "Foothills Industrial Construction Inc.",
+    "role": "general_contractor",
+    "contact_name": "Rob Calder",
+    "phone": "(403) 555-0181",
+    "email": "rcalder@foothillsindustrial.example",
+    "website": "foothillsindustrial.example"
+   }
+  ]
+ },
+ {
+  "permitnum": "BP2026-09310",
+  "statuscurrent": "Application Received",
+  "permittype": "Commercial / Multi Family Project",
+  "workclassgroup": "New",
+  "permitclassmapped": "Residential",
+  "permitclass": "Apartment",
+  "description": "New 4-storey, 24 unit apartment building with surface parking.",
+  "applicantname": "Sunnyside Urban Design",
+  "housingunits": 24,
+  "estprojectcost": 7800000,
+  "totalsqft": 26000,
+  "originaladdress": "1527 KENSINGTON RD NW",
+  "latitude": 51.053,
+  "longitude": -114.095,
+  "__days_ago_applieddate": 2,
+  "__contacts": [
+   {
+    "name": "Sunnyside Urban Design",
+    "role": "designer",
+    "contact_name": "Ivy Tran",
+    "phone": "(403) 555-0135",
+    "email": "ivy@sunnysideurban.example",
+    "website": "sunnysideurban.example"
+   }
+  ]
+ },
+ {
+  "permitnum": "DP2026-03310",
+  "statuscurrent": "Completed",
+  "permittype": "Demolition",
+  "workclassgroup": "Demolition",
+  "permitclassmapped": "Residential",
+  "permitclass": "Single Family House",
+  "description": "Demolish existing single detached house and garage.",
+  "estprojectcost": 25000,
+  "originaladdress": "4728 21 ST SW",
+  "latitude": 51.013,
+  "longitude": -114.106,
+  "__days_ago_applieddate": 90,
+  "__days_ago_issueddate": 75
+ },
+ {
+  "permitnum": "BP2026-06650",
+  "statuscurrent": "Issued Permit",
+  "permittype": "Residential Improvement Project",
+  "workclassgroup": "New",
+  "permitclassmapped": "Residential",
+  "permitclass": "Rowhouse",
+  "description": "New 4-unit rowhouse with 4 secondary suites (8 units total).",
+  "contractorname": "Altadore Rowhouse Builders Ltd.",
+  "housingunits": 8,
+  "estprojectcost": 2600000,
+  "totalsqft": 7200,
+  "originaladdress": "4728 21 STREET SW",
+  "latitude": 51.013,
+  "longitude": -114.106,
+  "__days_ago_applieddate": 70,
+  "__days_ago_issueddate": 8,
+  "__contacts": [
+   {
+    "name": "Altadore Rowhouse Builders Ltd.",
+    "role": "general_contractor",
+    "contact_name": "Mark Petrie",
+    "phone": "(403) 555-0159",
+    "email": "mark@altadorerow.example",
+    "website": "altadorerow.example"
+   }
+  ]
+ }
+]
