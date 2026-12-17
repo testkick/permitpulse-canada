@@ -19,9 +19,8 @@
     "backfill:segmentation": "tsx scripts/backfill-segmentation.ts"
   },
   "dependencies": {
-    "leaflet": "^1.9.4",
-    "leaflet.markercluster": "^1.5.3",
     "lucide-react": "^0.468.0",
+    "maplibre-gl": "^5.24.2",
     "next": "^14.2.35",
     "pg": "^8.23.1",
     "react": "^18.3.1",
@@ -30,8 +29,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/leaflet": "^1.9.12",
-    "@types/leaflet.markercluster": "^1.5.6",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",

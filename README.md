@@ -2,7 +2,7 @@
 
 Finds and tracks active construction projects in major Canadian cities, built for building-material suppliers (flooring, windows, fixtures). Each permit from a city's open-data feed is matched to one **project** at its address. Every later trade permit (electrical, plumbing, mechanical) attaches to that project and adds the companies it names to the project's stakeholders.
 
-- **Web**: Next.js 14 App Router, Tailwind, Leaflet with marker clustering (CARTO basemap, no token needed)
+- **Web**: Next.js 14 App Router, Tailwind, MapLibre GL with native clustering on OpenFreeMap vector tiles (free, no API key, no usage limits; override with `NEXT_PUBLIC_MAP_STYLE_URL`)
 - **DB**: Postgres. Runs on stock Postgres (Railway's default). PostGIS is used automatically if the server has it.
 - **Ingestion**: one adapter per city plus a normalization worker, run on a Railway cron schedule
 - **Classification**: Claude (structured tool output) when `ANTHROPIC_API_KEY` is set, otherwise deterministic rules. Either way, hard numbers (units, storeys, floor area) override the label.
