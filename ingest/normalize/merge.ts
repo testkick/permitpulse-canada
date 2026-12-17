@@ -35,13 +35,16 @@ export async function mergePermit(db: PoolClient, p: RawPermit, opts: { offline:
   const addr = normalizeAddress(p.raw_address);
   if (!addr.key || !/^\d/.test(addr.key)) throw new Error(`unusable address "${p.raw_address}"`);
 
+  // The status we store: the source's, or inferred from dates when the source's text didn't map.
+  const status: ProjectStatus = p.status ?? (p.issued_date ? "issued" : "applied");
+
   // Is this an unchanged re-delivery of a permit we already have? Then skip the expensive bits.
   const prior = await db.query(
     `SELECT id, project_id FROM permits
      WHERE source=$1 AND municipal_permit_number=$2
-       AND raw_description IS NOT DISTINCT FROM $3::text AND status IS NOT DISTINCT FROM $4::project_status
+       AND raw_description IS NOT DISTINCT FROM $3::text AND status = $4::project_status
      LIMIT 1`,
-    [p.source, p.permit_number, p.description ?? null, p.status ?? null],
+    [p.source, p.permit_number, p.description ?? null, status],
   );
   if (prior.rowCount) {
     return { projectId: prior.rows[0].project_id, createdProject: false, createdPermit: false, skipped: true };
@@ -68,8 +71,6 @@ export async function mergePermit(db: PoolClient, p: RawPermit, opts: { offline:
   const c: Classification = await classify(p, { allowLLM: opts.allowLLM });
   const activity = p.issued_date ?? p.applied_date ?? null;
   const isBuilding = c.permit_category === "building";
-  const status: ProjectStatus = p.status ?? (p.issued_date ? "issued" : "applied");
-
   let createdProject = false;
   if (!project) {
     const ins = await db.query(
