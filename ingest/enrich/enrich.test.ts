@@ -59,3 +59,9 @@ test("person detection", () => {
   assert.ok(!looksLikePerson("Bosa Properties"));
   assert.ok(!looksLikePerson("Westbank Corp"));
 });
+
+test("two-word firm with a website is kept; without one it's treated as a person", () => {
+  const mk = (website: string | null) => answer([{ name: "Bentall Kennedy", role: "owner", website, source_url: "https://marcon.ca/projects/w13", evidence: "owned by Bentall Kennedy", confidence: "high" }]);
+  assert.equal(validateFindings(mk("bentallgreenoak.com"), urls).kept.length, 1);
+  assert.equal(validateFindings(mk(null), urls).kept.length, 0);
+});

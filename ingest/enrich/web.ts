@@ -82,7 +82,8 @@ export function validateFindings(finalText: string, returnedUrls: Set<string>): 
     if (!name) continue;
     if (!ROLES.includes(s.role)) { dropped.push(`${name}: role ${s.role}`); continue; }
     if (!["high", "medium"].includes(s.confidence)) { dropped.push(`${name}: confidence ${s.confidence}`); continue; }
-    if (looksLikePerson(name)) { dropped.push(`${name}: looks like a person`); continue; }
+    // Two capitalized words could be a person or a firm ("Bentall Kennedy", "Hope Mission"): a company website settles it
+    if (looksLikePerson(name) && !s.website) { dropped.push(`${name}: looks like a person`); continue; }
     if (!returnedUrls.has(url) && !hosts.has(host(url))) { dropped.push(`${name}: source not in search results`); continue; }
     kept.push({
       name, role: s.role, website: s.website ? String(s.website).replace(/^https?:\/\//, "").replace(/\/$/, "") : null,
