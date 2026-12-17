@@ -2,7 +2,7 @@
 // Map: MapLibre GL + OpenFreeMap vector tiles (free, no API key, no usage limits, commercial use OK).
 // Pins are one clustered GeoJSON source; active/hover/hot are driven by properties + feature-state,
 // so hovering a card never rebuilds the layer.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import maplibregl, { type GeoJSONSource, type MapLayerMouseEvent } from "maplibre-gl";
 import { SCALE_COLOR, SCALE_LABEL, type ProjectListItem } from "@/lib/types";
 import { money, titleAddress } from "@/lib/format";
@@ -41,11 +41,20 @@ export default function MapView({ projects, activeId, hoverId, hotIds, onSelect,
   const data = useRef<GeoJSON.FeatureCollection>({ type: "FeatureCollection", features: [] });
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+  const [failed, setFailed] = useState<string | null>(null);
 
   // ---- init once
   useEffect(() => {
     if (!el.current || map.current) return;
-    const m = new maplibregl.Map({ container: el.current, style: STYLE_URL, bounds: CANADA, attributionControl: { compact: false } });
+    // MapLibre needs WebGL; without it (locked-down machines, some VMs) the constructor throws.
+    // Fail inside the map panel instead of taking the whole dashboard down.
+    let m: maplibregl.Map;
+    try {
+      m = new maplibregl.Map({ container: el.current, style: STYLE_URL, bounds: CANADA, attributionControl: { compact: false } });
+    } catch (e) {
+      setFailed((e as Error).message || "WebGL unavailable");
+      return;
+    }
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
     const tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 14, className: "pp-tip" });
 
@@ -148,5 +157,17 @@ export default function MapView({ projects, activeId, hoverId, hotIds, onSelect,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeId]);
 
-  return <div ref={el} className="h-full w-full" />;
+  return (
+    <div className="relative h-full w-full">
+      <div ref={el} className="h-full w-full" />
+      {failed && (
+        <div className="absolute inset-0 grid place-items-center bg-slate-100 p-8 text-center">
+          <div className="max-w-sm">
+            <div className="text-sm font-semibold text-ink">The map can't run in this browser</div>
+            <p className="mt-1.5 text-sm text-ink-soft">It needs WebGL, which is turned off or unavailable here. The project list, filters and details all still work.</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
