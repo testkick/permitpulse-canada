@@ -3,6 +3,7 @@
 import { pool } from "../lib/db";
 import { runIngest } from "./pipeline";
 import { removeDemoData } from "./remove-demo";
+import { segmentProjects } from "./segment";
 
 async function main() {
   const mode = (process.env.INGEST_MODE ?? "live") as "live" | "mock";
@@ -14,6 +15,9 @@ async function main() {
     limit: Number(process.env.INGEST_LIMIT_PER_CITY ?? 500),
     allowLLM: mode === "live" || process.env.LLM_IN_MOCK === "true",
   });
+  // Tag new projects and age the build phase of existing ones (phase depends on elapsed time)
+  const seg = await segmentProjects();
+  console.log(`[segment] scanned ${seg.scanned}, updated ${seg.changed}`);
   const errors = Object.values(summary).reduce((n, s) => n + s.errors, 0);
   await pool.end();
   process.exit(errors && Object.values(summary).every((s) => s.fetched === 0) ? 1 : 0);

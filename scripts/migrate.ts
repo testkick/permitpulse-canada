@@ -10,6 +10,8 @@ async function main() {
       console.log("[migrate] dropping schema public");
       await client.query("DROP SCHEMA public CASCADE; CREATE SCHEMA public;");
     }
+    // web and ingest both migrate on start; serialize them so a deploy never applies a file twice
+    await client.query("SELECT pg_advisory_lock(727001)");
     await client.query(`CREATE TABLE IF NOT EXISTS schema_migrations (
       name TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
     const dir = join(process.cwd(), "db", "migrations");
@@ -28,6 +30,7 @@ async function main() {
     await client.query("ROLLBACK").catch(() => {});
     throw e;
   } finally {
+    await client.query("SELECT pg_advisory_unlock(727001)").catch(() => {});
     client.release();
     await pool.end();
   }

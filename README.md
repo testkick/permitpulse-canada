@@ -47,6 +47,27 @@ Both have `DATABASE_URL = ${{Postgres.DATABASE_URL}}`. Optional on **ingest**: `
 
 Pushes to `main` redeploy both services. Production runs on live data only: **web** has `SEED_ON_EMPTY=false`, and **ingest** has `REMOVE_DEMO_DATA=true`, which deletes any demo-seed permits (and the projects they touched) before each run. That step does nothing once they're gone. For a local demo, leave `SEED_ON_EMPTY` unset.
 
+## Supplier segmentation & lead prioritization
+
+`lib/segmentation.ts` is a pure, deterministic rules module, used by both the ingest worker and the UI:
+
+- **Work scope** (`ground_up` / `tenant_improvement` / `renovation_addition`): new-construction permits are ground-up. Explicit TI language ("tenant improvement", "TI", "fit-out", "réaménagement") is always a TI. Weaker cues ("interior alteration", "office", "retail") count as a TI only in a non-residential context, so a house's interior alteration stays a renovation. Demolition-only projects get no scope and no target trades.
+- **Build phase**:
+  - Applied with no issue date → `applied_spec`.
+  - An electrical, plumbing or mechanical sub-permit → at least `rough_in_electrical`. Temporary-power and site-service permits don't count.
+  - Otherwise, elapsed time since the building permit was issued, scaled by size and scope. For example, single-family rough-in starts at 90 days and finishing at 150; a tower takes 365 / 600 days; a TI takes 21 / 60.
+  - `phase_reason` records which rule fired, and the drawer shows it.
+- **Estimated spend**: generated columns `spend_windows_doors` (6%, or 0 for TIs), `spend_flooring_tile` (5%), `spend_interior_doors_millwork` (4%) and `spend_lighting` (3%) of declared value. They're NULL ("Est. Spend Pending") when the value is missing or zero.
+- **Buy windows**:
+  - Windows & doors: `issued_enclosure`, non-TI only.
+  - Lighting: `applied_spec` or `rough_in_electrical`.
+  - Flooring & tile: `drywall_finishing`, or `issued_enclosure` for TIs.
+  - Interior doors: `drywall_finishing`.
+- **Buyer persona**: each product has a priority list of roles. The first populated role wins, and a procurement manager is elevated for big buildings over $5M. Glazing, flooring and millwork subs are recognised from company names.
+- **Repeat builders**: the `stakeholder_stats` view counts distinct projects active in the last 12 months. A count of 3 or more makes a company a repeat builder.
+
+The ingest worker re-segments all projects after every run, because phases age with time. Rows are written only when something changed. To re-run the backfill by hand: `npm run backfill:segmentation`.
+
 ## How dedupe and merge work
 
 1. **Normalize** the raw address to a building-level key. `Unit 4 - 123 Main Street West`, `4-123 MAIN ST W` and `123 Main St W, Toronto ON` all become `123 MAIN ST W`. French forms (`1250, boul. René-Lévesque Ouest` → `1250 BOUL RENE-LEVESQUE O`), civic ranges and Edmonton's `4503 - 86 STREET NW` form are handled. Units are dropped on purpose, because suppliers sell to the building.

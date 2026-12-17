@@ -8,17 +8,17 @@ import { money, titleAddress } from "@/lib/format";
 const CANADA: L.LatLngBoundsExpression = [[43.3, -124.5], [53.9, -73.2]];
 const INITIALS = { single_family: "SF", multi_family: "MF", big_building: "BB" } as const;
 
-function pinIcon(p: ProjectListItem, active: boolean) {
+function pinIcon(p: ProjectListItem, active: boolean, hot = false) {
   const color = p.scale_category ? SCALE_COLOR[p.scale_category] : "#64748b";
   return L.divIcon({
     className: "",
-    html: `<div class="pp-pin${active ? " is-active" : ""}" style="background:${color}">${p.scale_category ? INITIALS[p.scale_category] : "?"}</div>`,
+    html: `<div class="pp-pin${active ? " is-active" : ""}${hot ? " is-hot" : ""}" style="background:${color}">${p.scale_category ? INITIALS[p.scale_category] : "?"}</div>`,
     iconSize: [26, 26], iconAnchor: [13, 13],
   });
 }
 
-export default function MapView({ projects, activeId, hoverId, onSelect, fitKey }: {
-  projects: ProjectListItem[]; activeId: number | null; hoverId: number | null;
+export default function MapView({ projects, activeId, hoverId, hotIds, onSelect, fitKey }: {
+  projects: ProjectListItem[]; activeId: number | null; hoverId: number | null; hotIds: Set<number>;
   onSelect: (id: number) => void; fitKey: string;
 }) {
   const el = useRef<HTMLDivElement>(null);
@@ -58,7 +58,7 @@ export default function MapView({ projects, activeId, hoverId, onSelect, fitKey 
     const pts: L.LatLng[] = [];
     for (const p of projects) {
       if (p.lat == null || p.lng == null) continue;
-      const mk = L.marker([p.lat, p.lng], { icon: pinIcon(p, p.id === activeId), riseOnHover: true });
+      const mk = L.marker([p.lat, p.lng], { icon: pinIcon(p, p.id === activeId, hotIds.has(p.id)), riseOnHover: true });
       mk.bindTooltip(
         `<div style="font-weight:600">${titleAddress(p.normalized_address)}</div><div style="color:#475569">${p.scale_category ? SCALE_LABEL[p.scale_category] : ""} · ${money(p.declared_value_cad)}</div>`,
         { direction: "top", offset: [0, -14], className: "pp-tip" },
@@ -73,13 +73,13 @@ export default function MapView({ projects, activeId, hoverId, onSelect, fitKey 
       if (pts.length) m.fitBounds(L.latLngBounds(pts).pad(0.15), { maxZoom: 15, animate: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projects, fitKey]);
+  }, [projects, fitKey, hotIds]);
 
   // Highlight active / hovered pin without rebuilding
   useEffect(() => {
     markers.current.forEach(({ m, p }, id) => {
       const on = id === activeId || id === hoverId;
-      m.setIcon(pinIcon(p, on));
+      m.setIcon(pinIcon(p, on, hotIds.has(id)));
       m.setZIndexOffset(on ? 1000 : 0);
     });
   }, [activeId, hoverId]);

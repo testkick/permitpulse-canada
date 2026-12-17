@@ -58,6 +58,9 @@ const COMPANY_SUFFIX = /\b(inc|ltd|ltée|ltee|corp|corporation|limited|llp|group
 export function roleFromName(name: string, cat: PermitCategory): StakeholderRole | null {
   const n = name.toLowerCase();
   if (/architect/.test(n)) return "architect";
+  if (/\bglass\b|\bglazing|\bwindows?\b|\bvitrerie|\bfen[eê]tres?/.test(n)) return "glazing_sub";
+  if (/\bfloor(ing|s)?\b|\btiles?\b|\bcarpet|\bhardwood|\bterrazzo|\bcouvre[- ]plancher|\bc[ée]ramique/.test(n)) return "flooring_sub";
+  if (/\bmillwork|\bcabinet|\bjoinery|\b[ée]b[ée]nisterie|\bdoors?\b|\bportes?\b/.test(n)) return "millwork_sub";
   if (/\belectric|\bélectri/.test(n)) return "sub_electrical";
   if (/\bplumb|\bplomberie/.test(n)) return "sub_plumbing";
   if (/\bmechanical|\bhvac|\bheating|\bair\b|\bclimat/.test(n)) return "sub_mechanical";
@@ -122,7 +125,8 @@ scale_category:
 work_type: new_construction | renovation | addition | demolition.
 permit_category: building | electrical | plumbing | mechanical | demolition.
 stakeholders: only companies/people explicitly named in the text. Never invent names. Roles:
-owner, architect, designer, general_contractor, sub_electrical, sub_mechanical, sub_plumbing.
+owner, architect, designer, general_contractor, sub_electrical, sub_mechanical, sub_plumbing,
+glazing_sub (windows/glass), flooring_sub (flooring/tile), millwork_sub (millwork/cabinets/interior doors), procurement_manager.
 The text may be English or French.`;
 
 const TOOL = {
@@ -143,7 +147,7 @@ const TOOL = {
           properties: {
             name: { type: "string", description: "Company name, or person name if no company" },
             contact_name: { type: ["string", "null"] },
-            role: { type: "string", enum: ["owner", "architect", "designer", "general_contractor", "sub_electrical", "sub_mechanical", "sub_plumbing"] },
+            role: { type: "string", enum: ["owner", "architect", "designer", "general_contractor", "sub_electrical", "sub_mechanical", "sub_plumbing", "glazing_sub", "flooring_sub", "millwork_sub", "procurement_manager"] },
           },
           required: ["name", "role"],
         },

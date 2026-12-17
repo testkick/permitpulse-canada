@@ -4,10 +4,12 @@ import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Activity } from "lucide-react";
 import FilterBar from "./FilterBar";
+import ProductBar from "./ProductBar";
 import ProjectCard from "./ProjectCard";
 import ProjectDrawer from "./ProjectDrawer";
 import { money } from "@/lib/format";
 import type { Filters, LeadStage, ProjectListItem, Scale, Status } from "@/lib/types";
+import { PRODUCTS, PRODUCT_LABEL, buyWindow, type Product, type WorkScope } from "@/lib/segmentation";
 
 const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="h-full w-full animate-pulse bg-slate-100" /> });
 
@@ -18,6 +20,9 @@ function filtersFromParams(sp: URLSearchParams): Filters {
     stage: (sp.get("stage") ?? "") as Status | "",
     minValue: Number(sp.get("minValue") ?? 0),
     recent: sp.get("recent") === "1",
+    product: (PRODUCTS.includes(sp.get("product") as Product) ? sp.get("product") : "") as Product | "",
+    scopes: (sp.get("scope") ?? "").split(",").filter(Boolean) as WorkScope[],
+    repeat: sp.get("repeat") === "1",
   };
 }
 function filtersToQuery(f: Filters) {
@@ -27,6 +32,9 @@ function filtersToQuery(f: Filters) {
   if (f.stage) q.set("stage", f.stage);
   if (f.minValue) q.set("minValue", String(f.minValue));
   if (f.recent) q.set("recent", "1");
+  if (f.product) q.set("product", f.product);
+  if (f.scopes.length) q.set("scope", f.scopes.join(","));
+  if (f.repeat) q.set("repeat", "1");
   return q;
 }
 
@@ -37,6 +45,7 @@ export default function Dashboard() {
   const [filters, setFilters] = useState<Filters>(() => filtersFromParams(new URLSearchParams(sp.toString())));
   const [projects, setProjects] = useState<ProjectListItem[]>([]);
   const [cities, setCities] = useState<{ city: string; n: number }[]>([]);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [activeId, setActiveId] = useState<number | null>(sp.get("p") ? Number(sp.get("p")) : null);
   const [hoverId, setHoverId] = useState<number | null>(null);
@@ -58,7 +67,7 @@ export default function Dashboard() {
     if (filters.recent) api.set("recentDays", "7");
     fetch(`/api/projects?${api}`, { signal: ctl.signal })
       .then((r) => r.json())
-      .then((j) => { setProjects(j.projects); setCities(j.cities); setLoading(false); })
+      .then((j) => { setProjects(j.projects); setCities(j.cities); setTotal(j.total); setLoading(false); })
       .catch((e) => { if (e.name !== "AbortError") setLoading(false); });
     return () => ctl.abort();
   }, [query, filters.recent]);
@@ -71,7 +80,12 @@ export default function Dashboard() {
     setProjects((ps) => ps.map((p) => (p.id === id ? { ...p, lead_stage: stage } : p)));
   }, []);
 
-  const totalValue = projects.reduce((s, p) => s + (p.declared_value_cad ?? 0), 0);
+  const product = filters.product;
+  const totalValue = projects.reduce((s, p) => s + ((product ? p.spend?.[product] : p.declared_value_cad) ?? 0), 0);
+  const hotIds = useMemo(
+    () => new Set(product ? projects.filter((p) => buyWindow(product, p.build_phase, p.work_scope).hot).map((p) => p.id) : []),
+    [projects, product],
+  );
   const fresh = projects.filter((p) => p.days_since_update <= 7).length;
   const unmapped = projects.filter((p) => p.lat == null).length;
 
@@ -86,18 +100,19 @@ export default function Dashboard() {
           </div>
         </div>
         <div className="flex items-center gap-6 text-sm">
-          <Stat label="Projects" value={loading ? "…" : projects.length.toLocaleString()} />
-          <Stat label="Declared value" value={loading ? "…" : money(totalValue)} />
+          <Stat label="Projects" value={loading ? "…" : total.toLocaleString()} />
+          <Stat label={product ? `Est. ${PRODUCT_LABEL[product].toLowerCase()} spend` : "Declared value"} value={loading ? "…" : money(totalValue)} />
           <Stat label="Updated ≤ 7 days" value={loading ? "…" : String(fresh)} accent />
         </div>
       </header>
 
+      <ProductBar product={product} onChange={(p) => setFilters({ ...filters, product: p })} hotCount={hotIds.size} loading={loading} />
       <FilterBar filters={filters} cities={cities} onChange={setFilters} />
 
       <main className="flex min-h-0 flex-1">
         <section className="flex w-[44%] min-w-[420px] max-w-[620px] flex-col border-r border-slate-200 bg-slate-50">
           <div className="flex items-center justify-between px-5 py-2.5 text-xs text-ink-soft">
-            <span>{loading ? "Loading…" : `${projects.length} project${projects.length === 1 ? "" : "s"} · sorted by most recent activity`}</span>
+            <span>{loading ? "Loading…" : `${total.toLocaleString()} project${total === 1 ? "" : "s"}${total > projects.length ? ` (showing top ${projects.length.toLocaleString()})` : ""} · ${product ? `sorted by est. ${PRODUCT_LABEL[product].toLowerCase()} spend` : "sorted by most recent activity"}`}</span>
             {unmapped > 0 && <span className="text-ink-faint">{unmapped} not yet geocoded</span>}
           </div>
           <div className="scrollbar-thin flex-1 space-y-2.5 overflow-y-auto px-5 pb-5">
@@ -105,19 +120,19 @@ export default function Dashboard() {
               <div className="mt-16 text-center text-sm text-ink-faint">No projects match these filters.</div>
             )}
             {projects.map((p) => (
-              <ProjectCard key={p.id} p={p} active={p.id === activeId || p.id === hoverId}
+              <ProjectCard key={p.id} p={p} product={product} active={p.id === activeId || p.id === hoverId}
                 ref={(el) => { if (el) cardRefs.current.set(p.id, el); else cardRefs.current.delete(p.id); }}
                 onClick={() => setActiveId(p.id)} onHover={setHoverId} />
             ))}
           </div>
         </section>
         <section className="relative flex-1">
-          <MapView projects={projects} activeId={activeId} hoverId={hoverId} onSelect={select} fitKey={query.toString()} />
+          <MapView projects={projects} activeId={activeId} hoverId={hoverId} hotIds={hotIds} onSelect={select} fitKey={query.toString()} />
           <Legend />
         </section>
       </main>
 
-      <ProjectDrawer id={activeId} onClose={() => setActiveId(null)} onLeadChange={onLeadChange} />
+      <ProjectDrawer id={activeId} product={product} onClose={() => setActiveId(null)} onLeadChange={onLeadChange} />
     </div>
   );
 }

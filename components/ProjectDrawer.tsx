@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Building2, ExternalLink, Globe, Mail, MapPin, Phone, User, X } from "lucide-react";
+import { Building2, ExternalLink, Flame, Globe, Mail, MapPin, Phone, Repeat, Star, User, X } from "lucide-react";
+import { PHASE_LABEL, PRODUCT_LABEL, PRODUCTS, SCOPE_LABEL, buyWindow, primaryBuyer, type BuildPhase, type Product, type WorkScope } from "@/lib/segmentation";
+import { money } from "@/lib/format";
 import ScaleBadge from "./ScaleBadge";
 import CopyButton from "./CopyButton";
 import { ago, fmtDate, moneyFull, titleAddress } from "@/lib/format";
@@ -11,7 +13,8 @@ interface Detail {
   permits: { id: number; source: string; municipal_permit_number: string; permit_category: string; status: Status | null;
     raw_description: string | null; applied_date: string | null; issued_date: string | null; source_url: string | null }[];
   stakeholders: { id: number; company_name: string; contact_name: string | null; role: Role; phone: string | null;
-    email: string | null; website: string | null; first_detected_permit: string | null }[];
+    email: string | null; website: string | null; first_detected_permit: string | null;
+    repeat_builder_count: number; is_repeat_builder: boolean }[];
   addresses: { raw_address: string; source: string; first_seen_at: string }[];
   lead: { stage: LeadStage; notes: string | null; updated_at: string } | null;
 }
@@ -49,8 +52,38 @@ function Field({ icon: Icon, value, href, label }: { icon: any; value: string | 
   );
 }
 
-export default function ProjectDrawer({ id, onClose, onLeadChange }: {
-  id: number | null; onClose: () => void; onLeadChange: (id: number, stage: LeadStage) => void;
+const SHARE_COLOR: Record<Product, string> = {
+  windows_doors: "bg-sky-500", flooring_tile: "bg-amber-500", lighting: "bg-yellow-400", interior_doors_millwork: "bg-rose-400",
+};
+
+function SupplierShare({ spend, scope, product }: { spend: Record<Product, number | null>; scope: WorkScope | null; product: Product | "" }) {
+  const known = PRODUCTS.filter((k) => spend?.[k] != null);
+  if (!known.length) {
+    return <p className="text-sm text-ink-faint">Value not disclosed. Estimated category spend will appear once the city publishes a declared value.</p>;
+  }
+  const total = known.reduce((a, k) => a + (spend[k] ?? 0), 0);
+  return (
+    <div>
+      <div className="flex h-3 overflow-hidden rounded-full bg-slate-100">
+        {PRODUCTS.map((k) => (spend[k] ?? 0) > 0 && (
+          <div key={k} className={`${SHARE_COLOR[k]} ${product && product !== k ? "opacity-30" : ""}`} style={{ width: `${((spend[k] ?? 0) / total) * 100}%` }} title={PRODUCT_LABEL[k]} />
+        ))}
+      </div>
+      <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
+        {PRODUCTS.map((k) => (
+          <div key={k} className={`flex items-center justify-between ${product === k ? "font-semibold text-ink" : "text-ink-soft"}`}>
+            <dt className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-sm ${SHARE_COLOR[k]}`} />{PRODUCT_LABEL[k]}</dt>
+            <dd className="tabular-nums">{k === "windows_doors" && scope === "tenant_improvement" ? <span className="text-xs text-ink-faint">n/a for TI</span> : money(spend[k])}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-[11px] text-ink-faint">Rule-of-thumb shares of declared value (windows/doors 6%, flooring/tile 5%, interior doors/millwork 4%, lighting 3%).</p>
+    </div>
+  );
+}
+
+export default function ProjectDrawer({ id, product, onClose, onLeadChange }: {
+  id: number | null; product: Product | ""; onClose: () => void; onLeadChange: (id: number, stage: LeadStage) => void;
 }) {
   const [d, setD] = useState<Detail | null>(null);
   const [notes, setNotes] = useState("");
@@ -83,6 +116,8 @@ export default function ProjectDrawer({ id, onClose, onLeadChange }: {
 
   const open = id != null;
   const p = d?.project;
+  const win = p && product ? buyWindow(product, p.build_phase as BuildPhase, p.work_scope as WorkScope) : null;
+  const buyer = p && product && d ? primaryBuyer(product, d.stakeholders, p.scale_category, p.declared_value_cad) : null;
   return (
     <>
       <div onClick={onClose} className={`fixed inset-0 z-[1000] bg-slate-900/20 transition-opacity ${open ? "opacity-100" : "pointer-events-none opacity-0"}`} />
@@ -106,8 +141,8 @@ export default function ProjectDrawer({ id, onClose, onLeadChange }: {
               <dl className="mt-5 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 text-sm">
                 {[
                   ["Declared value", moneyFull(p.declared_value_cad)],
-                  ["Work type", WORK_LABEL[p.work_type] ?? "—"],
-                  ["Last update", ago(p.days_since_update)],
+                  ["Work scope", p.work_scope ? SCOPE_LABEL[p.work_scope as WorkScope] : (WORK_LABEL[p.work_type] ?? "—")],
+                  ["Build phase", p.build_phase ? PHASE_LABEL[p.build_phase as BuildPhase] : "—"],
                   ["Dwelling units", p.dwelling_units ?? "—"],
                   ["Floor area", p.floor_area_sqm ? `${Math.round(p.floor_area_sqm).toLocaleString()} m²` : "—"],
                   ["Storeys", p.storeys ?? "—"],
@@ -118,6 +153,13 @@ export default function ProjectDrawer({ id, onClose, onLeadChange }: {
                   </div>
                 ))}
               </dl>
+              {p.phase_reason && <p className="mt-2 text-xs text-ink-faint">Phase basis: {p.phase_reason} · last update {ago(p.days_since_update)}</p>}
+              {win?.hot && (
+                <div className="mt-3 flex items-center gap-2 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-2 text-sm font-semibold text-white">
+                  <Flame size={15} /> {win.label}
+                  <span className="ml-auto text-xs font-medium text-white/85">{product && PRODUCT_LABEL[product]}</span>
+                </div>
+              )}
             </header>
 
             <div className="scrollbar-thin flex-1 overflow-y-auto">
@@ -139,20 +181,35 @@ export default function ProjectDrawer({ id, onClose, onLeadChange }: {
                 <div className="h-4 text-right text-[11px] text-ink-faint">{saving === "saving" ? "Saving…" : saving === "saved" ? "Saved" : ""}</div>
               </Section>
 
+              <Section title="Est. supplier share">
+                <SupplierShare spend={p.spend} scope={p.work_scope} product={product} />
+              </Section>
+
               <Section title="Stakeholders" count={d.stakeholders.length}>
+                {buyer && (
+                  <p className="mb-3 text-xs text-ink-soft">
+                    {buyer.stakeholder
+                      ? <>Primary {product && PRODUCT_LABEL[product].toLowerCase()} buyer: <span className="font-semibold text-ink">{ROLE_LABEL[buyer.role]}</span>{buyer.fallback ? " (top role not on permit, next best)" : ""}</>
+                      : <>Primary {product && PRODUCT_LABEL[product].toLowerCase()} buyer ({ROLE_LABEL[buyer.role]}): role not listed yet on this permit</>}
+                  </p>
+                )}
                 {d.stakeholders.length === 0 ? (
                   <p className="text-sm text-ink-faint">No companies identified yet. They usually appear once trade permits are filed.</p>
                 ) : (
                   <ul className="space-y-2.5">
                     {d.stakeholders.map((s) => (
-                      <li key={s.id} className="rounded-xl border border-slate-200 p-3.5">
+                      <li key={s.id} className={`rounded-xl border p-3.5 ${buyer?.stakeholder?.id === s.id ? "border-orange-300 bg-orange-50/40 ring-1 ring-orange-200" : "border-slate-200"}`}>
                         <div className="flex items-start justify-between gap-3">
                           <div className="group flex min-w-0 items-center gap-2">
                             <Building2 size={15} className="shrink-0 text-ink-faint" />
                             <span className="truncate font-medium text-ink">{s.company_name}</span>
                             <CopyButton value={s.company_name} label="company name" />
                           </div>
-                          <span className="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">{ROLE_LABEL[s.role]}</span>
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            {buyer?.stakeholder?.id === s.id && <span className="inline-flex items-center gap-1 rounded-md bg-orange-500 px-2 py-0.5 text-[11px] font-semibold text-white"><Star size={11} />Primary buyer</span>}
+                            {s.is_repeat_builder && <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700" title={`${s.repeat_builder_count} projects in the past 12 months`}><Repeat size={11} />Repeat builder · {s.repeat_builder_count}</span>}
+                            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">{ROLE_LABEL[s.role]}</span>
+                          </div>
                         </div>
                         <div className="mt-2 grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-x-4 gap-y-1 pl-[23px]">
                           <Field icon={User} value={s.contact_name} label="contact name" />

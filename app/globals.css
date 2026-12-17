@@ -14,6 +14,7 @@ body { @apply bg-slate-50 text-ink antialiased; font-feature-settings: "cv11", "
 .pp-pin { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 9999px; border: 2px solid #fff;
   box-shadow: 0 1px 3px rgba(15,23,42,.35); color: #fff; font: 600 10px/1 ui-sans-serif, system-ui; transition: transform .12s ease; }
 .pp-pin.is-active { transform: scale(1.35); box-shadow: 0 0 0 4px rgba(15,23,42,.18), 0 2px 6px rgba(15,23,42,.4); }
+.pp-pin.is-hot { box-shadow: 0 0 0 3px #fb923c, 0 0 0 7px rgba(251,146,60,.28); }
 .pp-cluster { display: grid; place-items: center; border-radius: 9999px; background: rgba(15,23,42,.88); color: #fff;
   font: 600 12px/1 ui-sans-serif, system-ui; border: 3px solid rgba(255,255,255,.9); box-shadow: 0 1px 4px rgba(15,23,42,.35); }
 .leaflet-container { font-family: inherit; background: #eef2f5; }

@@ -1,5 +1,7 @@
 "use client";
-import { RotateCcw } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, RotateCcw, SlidersHorizontal } from "lucide-react";
+import { SCOPE_LABEL, type WorkScope } from "@/lib/segmentation";
 import { SCALE_LABEL, STATUS_LABEL, type Filters, type Scale, type Status } from "@/lib/types";
 
 const PILL_ON: Record<Scale, string> = {
@@ -16,11 +18,16 @@ export default function FilterBar({ filters, cities, onChange }: {
 }) {
   const toggleScale = (s: Scale) =>
     onChange({ ...filters, scales: filters.scales.includes(s) ? filters.scales.filter((x) => x !== s) : [...filters.scales, s] });
-  const dirty = filters.scales.length || filters.city || filters.stage || filters.minValue || filters.recent;
+  const [more, setMore] = useState(filters.scopes.length > 0 || filters.repeat);
+  const secondary = filters.scopes.length + (filters.repeat ? 1 : 0);
+  const dirty = filters.scales.length || filters.city || filters.stage || filters.minValue || filters.recent || secondary;
+  const toggleScope = (s: WorkScope) =>
+    onChange({ ...filters, scopes: filters.scopes.includes(s) ? filters.scopes.filter((x) => x !== s) : [...filters.scopes, s] });
   const select = "h-9 rounded-lg border border-slate-200 bg-white pl-3 pr-8 text-sm text-ink shadow-sm focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200";
 
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-white px-5 py-3">
+    <div className="border-b border-slate-200 bg-white">
+    <div className="flex flex-wrap items-center gap-2 px-5 py-3">
       <div className="flex items-center gap-1.5">
         {(Object.keys(SCALE_LABEL) as Scale[]).map((s) => {
           const on = filters.scales.includes(s);
@@ -50,12 +57,42 @@ export default function FilterBar({ filters, cities, onChange }: {
         <span className={`h-2 w-2 rounded-full ${filters.recent ? "bg-emerald-400" : "bg-slate-300"}`} />
         Updated in last 7 days
       </label>
+      <button onClick={() => setMore(!more)} aria-expanded={more}
+        className={`inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm shadow-sm transition ${secondary ? "border-slate-900 text-ink" : "border-slate-200 text-ink-soft hover:text-ink"} bg-white`}>
+        <SlidersHorizontal size={14} /> More filters
+        {secondary > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-slate-900 px-1 text-[11px] font-semibold text-white">{secondary}</span>}
+        <ChevronDown size={14} className={`transition ${more ? "rotate-180" : ""}`} />
+      </button>
       {dirty ? (
-        <button onClick={() => onChange({ scales: [], city: "", stage: "", minValue: 0, recent: false })}
+        <button onClick={() => onChange({ ...filters, scales: [], city: "", stage: "", minValue: 0, recent: false, scopes: [], repeat: false })}
           className="ml-1 inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm text-ink-soft hover:bg-slate-100 hover:text-ink">
           <RotateCcw size={14} /> Reset
         </button>
       ) : null}
+    </div>
+    {more && (
+      <div className="flex flex-wrap items-center gap-5 border-t border-slate-100 bg-slate-50/70 px-5 py-2.5">
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-medium uppercase tracking-wide text-ink-faint">Work scope</span>
+          {(Object.keys(SCOPE_LABEL) as WorkScope[]).map((s) => {
+            const on = filters.scopes.includes(s);
+            return (
+              <button key={s} onClick={() => toggleScope(s)} aria-pressed={on}
+                className={`h-8 rounded-full border px-3 text-sm transition ${on ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-ink-soft hover:text-ink"}`}>
+                {SCOPE_LABEL[s]}
+              </button>
+            );
+          })}
+        </div>
+        <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-ink-soft">
+          <span className={`relative inline-flex h-5 w-9 items-center rounded-full transition ${filters.repeat ? "bg-slate-900" : "bg-slate-300"}`}>
+            <input type="checkbox" className="sr-only" checked={filters.repeat} onChange={(e) => onChange({ ...filters, repeat: e.target.checked })} />
+            <span className={`h-4 w-4 rounded-full bg-white shadow transition ${filters.repeat ? "translate-x-[18px]" : "translate-x-0.5"}`} />
+          </span>
+          Repeat builders only <span className="text-ink-faint">(3+ projects/yr)</span>
+        </label>
+      </div>
+    )}
     </div>
   );
 }
