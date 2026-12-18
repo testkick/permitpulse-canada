@@ -113,14 +113,23 @@ export function parseVaughanIndex(html: string): { url: string; month: string }[
   return [...out].map(([url, month]) => ({ url, month })).sort((a, b) => b.month.localeCompare(a.month));
 }
 
+/** "2026-11=https://… 2026-10=https://…" → newest first */
+export function parseReportList(v: string): { url: string; month: string }[] {
+  return v.split(/[\s,]+/).map((p) => /^(\d{4}-\d{2})=(https:\/\/\S+)$/.exec(p)).filter((m): m is RegExpExecArray => !!m)
+    .map((m) => ({ month: m[1], url: m[2] })).sort((a, b) => b.month.localeCompare(a.month));
+}
+
 export const vaughan: CityAdapter = {
   id: "vaughan",
   city: "Vaughan",
   async fetch({ mode, sinceDays, limit }) {
     const keep = (r: VaughanRecord) => !isSignPermit(r.work_type, r.building_type, r.description.slice(0, 60));
     if (mode === "mock") return parseVaughanItems(loadPdfFixture("vaughan")).filter(keep).map((r) => mapVaughan(r, null));
-    const reports = parseVaughanIndex(await fetchText(INDEX));
-    if (!reports.length) throw new Error("no Vaughan reports found on the index page (layout changed?)");
+    // vaughan.ca refuses automated requests to the index page (403), though the PDFs download fine.
+    // VAUGHAN_REPORT_URLS ("2026-11=https://…/media/353231/download 2026-10=…") is read first; the index is a fallback.
+    let reports = parseReportList(process.env.VAUGHAN_REPORT_URLS ?? "");
+    if (!reports.length) reports = parseVaughanIndex(await fetchText(INDEX));
+    if (!reports.length) throw new Error("no Vaughan reports: set VAUGHAN_REPORT_URLS or check the index page");
     // Latest two monthly reports, plus any older ones still inside the lookback window
     const sinceMonth = isoDaysAgo(sinceDays).slice(0, 7);
     const pick = reports.filter((r, i) => i < 2 || r.month >= sinceMonth);

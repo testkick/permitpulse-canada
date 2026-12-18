@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { burnaby, parseBurnabyIndex, parseBurnabyItems } from "./burnaby";
-import { vaughan, parseVaughanIndex, parseVaughanItems } from "./vaughan";
+import { vaughan, parseReportList, parseVaughanIndex, parseVaughanItems } from "./vaughan";
 import { loadPdfFixture, parseItemDump } from "../pdf/extract";
 import { normalizeAddress } from "../normalize/address";
 
@@ -85,4 +85,11 @@ test("vaughan index links", () => {
 
 test("item dump round-trip keeps pipes in text", () => {
   assert.equal(parseItemDump("1|10|20|5|A | B")[0].str, "A | B");
+});
+
+test("vaughan report list env var", () => {
+  assert.deepEqual(parseReportList("2026-10=https://www.vaughan.ca/media/351726/download?inline 2026-11=https://www.vaughan.ca/media/353231/download?inline junk"), [
+    { month: "2026-11", url: "https://www.vaughan.ca/media/353231/download?inline" },
+    { month: "2026-10", url: "https://www.vaughan.ca/media/351726/download?inline" },
+  ]);
 });

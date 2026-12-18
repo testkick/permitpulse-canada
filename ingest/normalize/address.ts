@@ -74,8 +74,8 @@ export function normalizeAddress(raw: string): NormalizedAddress {
     unit = unit ?? u;
     return "";
   });
-  // Lettered unit before the civic number: "A - 10095 179 ST", "B-1234 KING GEORGE BLVD" (Surrey)
-  s = s.replace(/^([A-Z]{1,2}\d{0,3})\s*-\s*(?=\d)/, (_m, u) => { unit = unit ?? u; return ""; });
+  // Lettered unit before the civic number: "A - 10095 179 ST" (Surrey), "MBC - 8888 UNIVERSITY DR" (Burnaby/SFU)
+  s = s.replace(/^([A-Z]{1,4}\d{0,3})\s*-\s*(?=\d)/, (_m, u) => { unit = unit ?? u; return ""; });
   s = s.replace(/^(\d+[A-Z]?)\s*,\s*/, "$1 ");
   s = s.split(",")[0];
   // Province / city names only when trailing ("123 ONTARIO ST" and "45 YORK ST" are real streets)
