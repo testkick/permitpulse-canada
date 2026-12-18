@@ -1,0 +1,4 @@
+[
+  {"APP_FILE_NO":"SP 25-120 W2","TYPE_DESC":"Site Plan","CATEGORY_DESC":"Residential","DESCRIPTION":"Two 25-storey apartment towers with 610 units","SITE_ADDRESS":"3085 Hurontario St","APPLICATION_DATE":1767225600000,"APPLICANT":"Edenshaw Developments Limited","TOTAL_RES_UNITS":610,"TOTAL_NON_RES_GFA":0,"SIMPLE_STATUS":"Active","__geometry":{"rings":[[[-79.63,43.58],[-79.62,43.58],[-79.62,43.59],[-79.63,43.59],[-79.63,43.58]]]}},
+  {"APP_FILE_NO":"SP 26-011 W5","TYPE_DESC":"Site Plan","CATEGORY_DESC":"Industrial","DESCRIPTION":"New warehouse","SITE_ADDRESS":"6900 Airport Rd","APPLICATION_DATE":1780000000000,"APPLICANT":"Weston Consulting","TOTAL_RES_UNITS":0,"TOTAL_NON_RES_GFA":12500,"SIMPLE_STATUS":"Active"}
+]
