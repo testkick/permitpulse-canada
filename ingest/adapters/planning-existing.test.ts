@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { torontoDev } from "./toronto_dev";
 import { calgaryLoc, calgaryDp } from "./calgary_plan";
 import { edmontonDp } from "./edmonton_dp";
-import { mississaugaSp } from "./mississauga_sp";
+import { mississaugaSp, mississaugaOz } from "./mississauga_sp";
 import { mtmToLatLng } from "./_planning";
 import { normalizeAddress } from "../normalize/address";
 
@@ -58,4 +58,14 @@ test("mississauga site plans", async () => {
   assert.equal(b.floor_area_sqm, 12500);
   assert.deepEqual(b.parties, []); // consultant
   assert.equal(b.lat, null);
+});
+
+test("mississauga rezonings", async () => {
+  const [h, oz] = await mississaugaOz.fetch(opts);
+  assert.equal(h.source, "mississauga_oz");
+  assert.equal(h.description, "Removal Of 'H' Holding Symbol application (approved): Four mixed use buildings (31, 42, 60 and 72-storeys)");
+  assert.equal(h.dwelling_units, 1967);
+  assert.deepEqual(h.parties, []); // planning consultant
+  assert.equal(oz.work_type_hint, "Rezoning And/Or OPA application");
+  assert.deepEqual(oz.parties, [{ name: "Daniels Corporation", role: "developer" }]);
 });
