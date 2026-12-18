@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { richmondhill } from "./richmondhill";
 import { newwest } from "./newwest";
 import { burlington } from "./burlington";
+import { ajax } from "./ajax";
 import { dmyToDate, featurePoint } from "./_arcgis";
 import { inferBuildPhase } from "../../lib/segmentation";
 
@@ -61,4 +62,16 @@ test("build phase for planning-only and undated building permits", () => {
   const bp = inferBuildPhase({ ...base, status: "issued", permits: [{ permit_category: "building", status: "issued", raw_description: "x", applied_date: null, issued_date: null }] }, "ground_up");
   assert.equal(bp.phase, "issued_enclosure");
   assert.match(bp.reason, /issue date not published/);
+});
+
+test("ajax planning applications", async () => {
+  const [sp, spa] = await ajax.fetch(opts);
+  assert.equal(sp.permit_number, "SP4/13");
+  assert.equal(sp.raw_address, "10 Doric St");
+  assert.equal(sp.dwelling_units, 10);
+  assert.match(sp.description!, /^Site Plan application \(approved\): .*condominium townhouses/);
+  assert.deepEqual(sp.parties, [{ name: "2145499 Ontario Inc.", role: "developer" }]);
+  assert.equal(spa.status, "in_review");
+  assert.deepEqual(spa.parties, []); // folder named after the address
+  assert.equal(spa.lat, null);
 });

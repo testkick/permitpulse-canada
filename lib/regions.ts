@@ -1,7 +1,7 @@
 // Metro regions, for grouping cities in the filter. Cities not listed fall under "Other".
 export const REGIONS: Record<string, string[]> = {
   "Metro Vancouver": ["Vancouver", "Surrey", "Burnaby", "Richmond", "Coquitlam", "Delta", "New Westminster", "North Vancouver", "Langley"],
-  "Greater Toronto Area": ["Toronto", "Mississauga", "Brampton", "Vaughan", "Markham", "Oakville", "Richmond Hill", "Burlington", "Oshawa"],
+  "Greater Toronto Area": ["Toronto", "Mississauga", "Brampton", "Vaughan", "Markham", "Oakville", "Richmond Hill", "Burlington", "Oshawa", "Ajax", "Pickering", "Whitby"],
   "Calgary": ["Calgary"],
   "Edmonton": ["Edmonton"],
   "Montreal": ["Montreal"],
