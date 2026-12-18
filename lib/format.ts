@@ -14,8 +14,9 @@ export function ago(days: number) {
   return `${days} days ago`;
 }
 export function titleAddress(a: string) {
-  // "455 KING ST W" -> "455 King St W" ; keeps single-letter directions and ordinals tidy
-  return a.toLowerCase().replace(/\b([a-z])([a-z]*)/g, (_m, f, r) => f.toUpperCase() + r)
+  // "455 KING ST W" -> "455 King St W" ; keeps single-letter directions and ordinals tidy.
+  // Planning sites without a civic number are keyed "STREET · SITE lat,lng" — show only the street.
+  return a.replace(/\s·\sSITE\s.*$/, "").toLowerCase().replace(/\b([a-z])([a-z]*)/g, (_m, f, r) => f.toUpperCase() + r)
     .replace(/\b(Ne|Nw|Se|Sw)\b/g, (m) => m.toUpperCase()).replace(/\b(\d+)(St|Nd|Rd|Th)\b/g, (_m, n, s) => n + s.toLowerCase());
 }
 export function fmtDate(d: string | null) {

@@ -29,11 +29,23 @@ export function stakeholderKey(name: string) {
 
 export interface MergeResult { projectId: number; createdProject: boolean; createdPermit: boolean; skipped: boolean }
 
+/**
+ * Greenfield planning sites often have a street but no civic number yet ("Harkins Dr", "Bronte and Upper Middle").
+ * When the source gives the parcel's location, key the project on street + rounded location (~100 m),
+ * so every application on that parcel lands on one project. The app shows only the street part.
+ */
+export const SITE_MARK = " · SITE ";
+export function siteKey(street: string, p: Pick<RawPermit, "category" | "lat" | "lng">): string | null {
+  if (p.category !== "planning" || p.lat == null || p.lng == null || !/[A-Z]/.test(street)) return null;
+  return `${street}${SITE_MARK}${p.lat.toFixed(3)},${p.lng.toFixed(3)}`;
+}
+
 export async function mergePermit(db: PoolClient, p: RawPermit, opts: { offline: boolean; allowLLM: boolean }): Promise<MergeResult> {
   const province = CITY_PROVINCE[p.city];
   if (!province) throw new Error(`unknown city ${p.city}`);
   const addr = normalizeAddress(p.raw_address);
-  if (!addr.key || !/^\d/.test(addr.key)) throw new Error(`unusable address "${p.raw_address}"`);
+  if (addr.key && !/^\d/.test(addr.key)) addr.key = siteKey(addr.key, p) ?? addr.key;
+  if (!addr.key || !/^\d/.test(addr.key) && !addr.key.includes(SITE_MARK)) throw new Error(`unusable address "${p.raw_address}"`);
 
   // The status we store: the source's, or inferred from dates when the source's text didn't map.
   const status: ProjectStatus = p.status ?? (p.issued_date ? "issued" : "applied");

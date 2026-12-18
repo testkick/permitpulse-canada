@@ -75,3 +75,13 @@ test("ajax planning applications", async () => {
   assert.deepEqual(spa.parties, []); // folder named after the address
   assert.equal(spa.lat, null);
 });
+
+test("greenfield planning sites without a civic number get a location key", async () => {
+  const { siteKey } = await import("../normalize/merge");
+  const { titleAddress } = await import("../../lib/format");
+  const k = siteKey("HARKINS DR", { category: "planning", lat: 43.87123, lng: -79.01267 })!;
+  assert.equal(k, "HARKINS DR · SITE 43.871,-79.013");
+  assert.equal(titleAddress(k), "Harkins Dr");
+  assert.equal(siteKey("HARKINS DR", { category: "building", lat: 43.8, lng: -79 }), null); // permits still need a number
+  assert.equal(siteKey("HARKINS DR", { category: "planning", lat: null, lng: null }), null);
+});

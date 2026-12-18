@@ -98,7 +98,8 @@ export async function researchProject(c: Candidate, opts: { call?: ApiCall; mode
   const messages: any[] = [{
     role: "user",
     content: JSON.stringify({
-      address: `${c.normalized_address}, ${c.city}, ${c.province}${c.postal_code ? " " + c.postal_code : ""}`,
+      // Unnumbered planning sites are keyed "STREET · SITE lat,lng": say that plainly to the researcher
+      address: `${c.normalized_address.replace(/\s·\sSITE\s(.*)$/, " (unnumbered site near $1)")}, ${c.city}, ${c.province}${c.postal_code ? " " + c.postal_code : ""}`,
       project: {
         scale: c.scale_category, dwelling_units: c.dwelling_units, storeys: c.storeys,
         declared_value_cad: c.declared_value_cad, permit_descriptions: c.descriptions.slice(0, 3),
