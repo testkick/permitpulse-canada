@@ -34,7 +34,7 @@ export const PHASE_LABEL: Record<BuildPhase, string> = {
 const PHASE_ORDER: BuildPhase[] = ["applied_spec", "issued_enclosure", "rough_in_electrical", "drywall_finishing", "completed"];
 
 export interface SegPermit {
-  permit_category: string;            // building | electrical | plumbing | mechanical | demolition
+  permit_category: string;            // building | electrical | plumbing | mechanical | demolition | planning
   status: string | null;              // applied | in_review | issued | completed
   raw_description: string | null;
   applied_date: string | Date | null;
@@ -92,7 +92,10 @@ export function inferBuildPhase(p: SegProject, scope: WorkScope | null, now = Da
   if (p.status === "completed") return { phase: "completed", reason: "Permit closed / completed" };
 
   const building = p.permits.filter((x) => x.permit_category === "building" || x.permit_category === "demolition");
-  const issuedBuilding = building.filter((x) => x.issued_date).sort((a, b) => toTime(a.issued_date) - toTime(b.issued_date));
+  // Some sources (New Westminster's project tracker) say a building permit is issued without publishing the date
+  const issuedBuilding = building.filter((x) => x.issued_date || x.status === "issued")
+    .sort((a, b) => (toTime(a.issued_date) || Infinity) - (toTime(b.issued_date) || Infinity));
+  const planning = p.permits.filter((x) => x.permit_category === "planning");
   // Temporary/construction power and site-service permits arrive at the very start, so they don't signal rough-in
   const EARLY_TRADE = /\b(temporary|temp\.?|construction power|site services?|service connection|water service|sewer connection|hydrant)\b/i;
   const trades = p.permits.filter((x) => ["electrical", "plumbing", "mechanical"].includes(x.permit_category) && !EARLY_TRADE.test(x.raw_description ?? ""));
@@ -100,15 +103,18 @@ export function inferBuildPhase(p: SegProject, scope: WorkScope | null, now = Da
 
   // No issued building permit yet -> design/spec stage (lighting gets specified here)
   if (!issuedBuilding.length && !trades.some((t) => t.issued_date)) {
-    return { phase: "applied_spec", reason: building.length ? "Building permit applied, not yet issued" : "Only trade permits on file, none issued" };
+    const reason = building.length ? "Building permit applied, not yet issued"
+      : planning.length ? "Planning application in progress — design and specs are being set"
+      : "Only trade permits on file, none issued";
+    return { phase: "applied_spec", reason };
   }
 
   const tl = timeline(scope, p.scale_category);
-  const firstIssued = issuedBuilding[0] ? toTime(issuedBuilding[0].issued_date) : NaN;
+  const firstIssued = issuedBuilding.length ? toTime(issuedBuilding[0].issued_date) : NaN;
   const days = Number.isFinite(firstIssued) ? Math.max(0, Math.floor((now - firstIssued) / DAY)) : null;
 
   let phase: BuildPhase = "issued_enclosure";
-  let reason = days == null ? "Trade permit issued" : days === 0 ? "Building permit issued today" : `Building permit issued ${days} day${days === 1 ? "" : "s"} ago`;
+  let reason = days == null ? (issuedBuilding.length ? "Building permit issued (issue date not published)" : "Trade permit issued") : days === 0 ? "Building permit issued today" : `Building permit issued ${days} day${days === 1 ? "" : "s"} ago`;
   if (days != null && days >= tl.finish) { phase = "drywall_finishing"; reason += " (typical finishing stage for this scope)"; }
   else if (days != null && days >= tl.rough) { phase = "rough_in_electrical"; reason += " (typical rough-in stage for this scope)"; }
 

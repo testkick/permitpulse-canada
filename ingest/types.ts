@@ -4,7 +4,7 @@
 export type ScaleCategory = "single_family" | "multi_family" | "big_building";
 export type WorkType = "new_construction" | "renovation" | "addition" | "demolition";
 export type ProjectStatus = "applied" | "in_review" | "issued" | "completed";
-export type PermitCategory = "building" | "electrical" | "plumbing" | "mechanical" | "demolition";
+export type PermitCategory = "building" | "electrical" | "plumbing" | "mechanical" | "demolition" | "planning";
 export type StakeholderRole =
   | "owner" | "architect" | "designer" | "general_contractor"
   | "sub_electrical" | "sub_mechanical" | "sub_plumbing"
@@ -13,6 +13,7 @@ export type StakeholderRole =
 export const CITY_PROVINCE: Record<string, string> = {
   Vancouver: "BC", Toronto: "ON", Calgary: "AB", Edmonton: "AB", Montreal: "QC",
   Surrey: "BC", Mississauga: "ON", Brampton: "ON", Burnaby: "BC", Vaughan: "ON",
+  "Richmond Hill": "ON", "New Westminster": "BC", Burlington: "ON",
 };
 
 export interface RawParty {

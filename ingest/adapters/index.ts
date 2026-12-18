@@ -9,5 +9,8 @@ import { mississauga } from "./mississauga";
 import { brampton } from "./brampton";
 import { burnaby } from "./burnaby";
 import { vaughan } from "./vaughan";
+import { richmondhill } from "./richmondhill";
+import { newwest } from "./newwest";
+import { burlington } from "./burlington";
 
-export const ADAPTERS: Record<string, CityAdapter> = { vancouver, toronto, calgary, edmonton, montreal, surrey, mississauga, brampton, burnaby, vaughan };
+export const ADAPTERS: Record<string, CityAdapter> = { vancouver, toronto, calgary, edmonton, montreal, surrey, mississauga, brampton, burnaby, vaughan, richmondhill, newwest, burlington };

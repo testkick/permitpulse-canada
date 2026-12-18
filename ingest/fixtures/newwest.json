@@ -1,0 +1,5 @@
+[
+  {"Item":53,"Project_Address":"74 First St, 82 First St & 108-118 Royal Ave","Files":"HER00710, HER00895, SDP00223","Status":"E2","Status_Edit":"E Building Permit Issued","Project_Type":"Residential - above 6 units","Project_Description":"Heritage revitalization agreement: six-storey, 68-unit wood-frame building and restoration of a heritage house","Last_Updated":1795996800000,"OBJECTID":6940,"__geometry":{"rings":[[[-122.91,49.20],[-122.90,49.20],[-122.90,49.21],[-122.91,49.21],[-122.91,49.20]]]}},
+  {"Item":70,"Project_Address":"500 Sixth St","Files":"RZ000300","Status":"B1","Status_Edit":"B Under Review","Project_Type":"Mixed Use","Project_Description":"Rezoning for a 24-storey mixed-use tower","Last_Updated":1795996800000,"OBJECTID":6950},
+  {"Item":12,"Project_Address":"1 Quiet St","Files":"RZ000001","Status":"G1","Status_Edit":"G No Recent Activity","Project_Type":"Residential - 6 units and less","Project_Description":"Duplex","Last_Updated":1700000000000,"OBJECTID":6900}
+]

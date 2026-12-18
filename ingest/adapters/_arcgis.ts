@@ -63,3 +63,25 @@ export const firstLine = (v: unknown) => (v ? String(v).split(/\r?\n/)[0].trim()
 
 /** Sign permits are noise for material suppliers. */
 export const isSignPermit = (...parts: unknown[]) => /\bsigns?\b|class a-mobile|fascia|awning/i.test(parts.filter(Boolean).join(" "));
+
+/** Point for a feature: the point itself, or the vertex-average centre of a polygon's outer ring (good enough for a map pin). */
+export function featurePoint(g: any): { lat: number | null; lng: number | null } {
+  if (!g) return { lat: null, lng: null };
+  if (Number.isFinite(g.x) && Number.isFinite(g.y)) return { lat: g.y, lng: g.x };
+  const ring: number[][] | undefined = g.rings?.[0];
+  if (!ring?.length) return { lat: null, lng: null };
+  const pts = ring.length > 1 && ring[0][0] === ring.at(-1)![0] && ring[0][1] === ring.at(-1)![1] ? ring.slice(0, -1) : ring;
+  const lng = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+  const lat = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+  return { lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6 };
+}
+
+/** "18-Mar-25" / "6-Apr-2025" → ISO date */
+export function dmyToDate(v: unknown): string | null {
+  const m = /^(\d{1,2})-([A-Za-z]{3})-(\d{2}|\d{4})$/.exec(String(v ?? "").trim());
+  if (!m) return null;
+  const mo = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].indexOf(m[2].toLowerCase());
+  if (mo < 0) return null;
+  const y = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
+  return `${y}-${String(mo + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+}

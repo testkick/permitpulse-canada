@@ -21,7 +21,7 @@ interface Detail {
 }
 
 const CAT_STYLE: Record<string, string> = {
-  building: "bg-slate-900", demolition: "bg-rose-500", electrical: "bg-amber-500", plumbing: "bg-sky-500", mechanical: "bg-emerald-500",
+  building: "bg-slate-900", demolition: "bg-rose-500", electrical: "bg-amber-500", plumbing: "bg-sky-500", mechanical: "bg-emerald-500", planning: "bg-violet-500",
 };
 const STAGES: LeadStage[] = ["new", "contacted", "quoting", "won", "ignored"];
 const STAGE_ON: Record<LeadStage, string> = {
