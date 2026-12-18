@@ -40,6 +40,8 @@ export function rulesScale(p: RawPermit, storeys: number | null, units: number |
   const value = p.declared_value_cad ?? 0;
   if ((storeys ?? 0) >= 5 || (units ?? 0) >= 50 || area >= 5000 || value >= 20_000_000) return "big_building";
   if (has(t, BIG_KEYWORDS) && !has(t, SINGLE_KEYWORDS)) return "big_building";
+  // Ontario Building Code major-occupancy groups (Brampton): A assembly, B care, D business, E mercantile, F industrial
+  if (/^[abdef]\d?\s*:/i.test((p.building_type_hint ?? "").trim())) return "big_building";
   if ((units ?? 0) >= 3 || has(t, MULTI_KEYWORDS)) return "multi_family";
   if (has(t, SINGLE_KEYWORDS) || (units ?? 0) <= 2) return "single_family";
   return value >= 3_000_000 ? "multi_family" : "single_family";

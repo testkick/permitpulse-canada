@@ -1,0 +1,4 @@
+[
+  {"ObjectId":2367,"PermitNumber":"23-014715-000-00 B7","IssuedDate":"20260102","ValueOfConstruction":62000,"ProjectAddress":"6221 130B St","WorkDescription":"Renovation","SubDescription":"Single Family","DwellingUnits":0,"ApplicantOrganization":null,"BuildingGeneralContractorOrganization":null},
+  {"ObjectId":2370,"PermitNumber":"25-140001-000-00 B1","IssuedDate":"20261201","ValueOfConstruction":18500000,"ProjectAddress":"180 - 9655 King George Blvd","WorkDescription":"New Building","SubDescription":"Apartment","DwellingUnits":96,"ApplicantOrganization":"Example Architecture Inc.\n100 Main St\nVancouver, British Columbia, Canada","BuildingGeneralContractorOrganization":"Example Builders Ltd.\nUnit 306 13060 80 Ave\nSurrey, British Columbia, Canada, V3W 3B2"}
+]

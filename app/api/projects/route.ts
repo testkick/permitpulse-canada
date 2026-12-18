@@ -1,3 +1,4 @@
+import { citiesForFilter } from "@/lib/regions";
 import { NextRequest, NextResponse } from "next/server";
 import { q } from "@/lib/db";
 import { currentUserId } from "@/lib/user";
@@ -19,7 +20,7 @@ export async function GET(req: NextRequest) {
   const scales = (sp.get("scale") ?? "").split(",").filter((s) => SCALES.includes(s));
   if (scales.length) add("p.scale_category = ANY(?::scale_category[])", scales);
   const city = sp.get("city");
-  if (city) add("p.city = ?", city);
+  if (city) add("p.city = ANY(?::text[])", citiesForFilter(city));
   const stage = sp.get("stage");
   if (stage && STATUSES.includes(stage)) add("p.status = ?::project_status", stage);
   const minValue = Number(sp.get("minValue") ?? 0);

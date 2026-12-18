@@ -1,0 +1,4 @@
+[
+  {"OBJECTID":905850,"ADDRESS":"8511 Heritage Rd, Brampton, ON, L6Y 0E3","PERMITNUMBER":"26-206129-000-00","SUBDESC":"Site Service Residential","WORKDESC":"New","ISSUEDATE":null,"INDATE":1797483600000,"STATUSDESC":"Applied","BUILDER":null,"CONTRACTOR":null,"GFA":null,"DWELLINGS":null,"STOREYS":null,"__geometry":{"x":-79.79924956,"y":43.62809674}},
+  {"OBJECTID":904328,"ADDRESS":"18 Corporation Dr, Brampton, ON, L6S 6B5","PERMITNUMBER":"26-206043-000-00","SUBDESC":"D: Business/Services","WORKDESC":"Alteration (Renovation)","ISSUEDATE":1797915600000,"INDATE":1797483600000,"STATUSDESC":"Issued","BUILDER":"Mattamy Homes Limited","CONTRACTOR":"Acme Build Inc.","GFA":"412.5","DWELLINGS":null,"STOREYS":"2","__geometry":{"x":-79.71223262,"y":43.73959199}}
+]

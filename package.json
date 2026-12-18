@@ -15,7 +15,7 @@
     "ingest": "tsx ingest/run.ts",
     "ingest:mock": "INGEST_MODE=mock tsx ingest/run.ts",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test ingest/normalize/*.test.ts ingest/enrich/*.test.ts lib/*.test.ts",
+    "test": "tsx --test ingest/normalize/*.test.ts ingest/enrich/*.test.ts ingest/adapters/*.test.ts lib/*.test.ts",
     "backfill:segmentation": "tsx scripts/backfill-segmentation.ts"
   },
   "dependencies": {

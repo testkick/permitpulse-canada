@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { ChevronDown, RotateCcw, SlidersHorizontal } from "lucide-react";
+import { groupCities } from "@/lib/regions";
 import { SCOPE_LABEL, type WorkScope } from "@/lib/segmentation";
 import { SCALE_LABEL, STATUS_LABEL, type Filters, type Scale, type Status } from "@/lib/types";
 
@@ -43,7 +44,14 @@ export default function FilterBar({ filters, cities, onChange }: {
       <div className="mx-2 h-6 w-px bg-slate-200" />
       <select aria-label="City" className={select} value={filters.city} onChange={(e) => onChange({ ...filters, city: e.target.value })}>
         <option value="">All cities</option>
-        {cities.map((c) => <option key={c.city} value={c.city}>{c.city} ({c.n})</option>)}
+        {groupCities(cities).map((g) => g.cities.length === 1 && g.cities[0].city === g.region
+          ? <option key={g.region} value={g.region}>{g.region} ({g.n})</option>
+          : (
+            <optgroup key={g.region} label={g.region}>
+              <option value={`region:${g.region}`}>All {g.region} ({g.n})</option>
+              {g.cities.map((c) => <option key={c.city} value={c.city}>{c.city} ({c.n})</option>)}
+            </optgroup>
+          ))}
       </select>
       <select aria-label="Permit stage" className={select} value={filters.stage} onChange={(e) => onChange({ ...filters, stage: e.target.value as Status | "" })}>
         <option value="">Any stage</option>
