@@ -75,6 +75,8 @@ test("suburban address forms", () => {
   assert.equal(normalizeAddress("6221 130B St").key, "6221 130B ST");
   assert.deepEqual(normalizeAddress("A - 10095 179 St"), { key: "10095 179 ST", unit: "A", postal_code: null });
   assert.equal(normalizeAddress("B-1234 King George Blvd").key, "1234 KING GEORGE BLVD");
+  assert.equal(normalizeAddress("UTIL, 13125 - 93 AVENUE SW").key, "13125 93 AVE SW");
+  assert.equal(normalizeAddress("ELEC, 15283 - 34 STREET NW").key, "15283 34 ST NW");
   assert.deepEqual(normalizeAddress("MBC - 8888 UNIVERSITY DR"), { key: "8888 UNIVERSITY DR", unit: "MBC", postal_code: null });
   assert.equal(normalizeAddress("9525 Mississauga Rd, Unit 1, Brampton, ON, L6X 0Z8").key, "9525 MISSISSAUGA RD");
 });

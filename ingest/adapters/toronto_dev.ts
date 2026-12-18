@@ -54,8 +54,15 @@ export const torontoDev: CityAdapter = {
       const oldest = recs.at(-1)?.DATE_SUBMITTED;
       if (recs.length < 500 || (oldest && (toDate(oldest) ?? "") < since)) break;
     }
-    return out
+    // One application can be listed once per address; keep its first (lowest _id) address so reruns are stable
+    const byNumber = new Map<string, any>();
+    for (const r of out.sort((a, b) => Number(a._id) - Number(b._id))) {
+      const k = String(r["APPLICATION#"] ?? "").trim();
+      if (k && !byNumber.has(k)) byNumber.set(k, r);
+    }
+    return [...byNumber.values()]
       .filter((r) => (toDate(r.DATE_SUBMITTED) ?? "") >= since && !DEAD_STATUS.test(String(r.STATUS ?? "")) && r.STREET_NUM && r.STREET_NAME)
+      .sort((a, b) => String(b.DATE_SUBMITTED).localeCompare(String(a.DATE_SUBMITTED)))
       .slice(0, limit)
       .map(mapTorontoDev);
   },

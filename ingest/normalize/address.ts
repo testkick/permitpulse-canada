@@ -70,7 +70,8 @@ export function normalizeAddress(raw: string): NormalizedAddress {
 
   s = s.replace(/^[\s,\-]+/, "");
   // Unit/position before the civic number: "G3, 18132 - 73 STREET NW", "REAR, 11540 - 80 STREET NW"
-  s = s.replace(/^([A-Z]{0,2}\d{0,4}[A-Z]?|REAR|FRONT|BSMT|BASEMENT|UPPER|LOWER|MAIN)\s*,\s*(?=\d)/, (_m, u) => {
+  // Edmonton also prefixes service-only locations: "UTIL, 13125 - 93 AVENUE SW", "MECH, …", "ELEC, …"
+  s = s.replace(/^([A-Z]{0,6}\d{0,4}[A-Z]?|REAR|FRONT|BSMT|BASEMENT|UPPER|LOWER|MAIN)\s*,\s*(?=\d)/, (_m, u) => {
     unit = unit ?? u;
     return "";
   });
