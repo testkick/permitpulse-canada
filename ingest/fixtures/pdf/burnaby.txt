@@ -1,0 +1,173 @@
+1|678|56|61|Site Address
+1|679|170|84|Legal Description
+1|668|170|123|Current / Underlying Zone
+1|679|318|31|Permit
+1|668|318|38|Number
+1|679|401|77|Permit Category
+1|668|401|75|Type of Change
+1|679|498|67|Value of Work
+1|668|498|78|Number of Units
+1|649|54|103|1 - 6910 WILLINGDON
+1|638|54|20|AVE
+1|648|167|129|LOT: 1 BLOCK: C DISTRICT
+1|637|167|127|LOT: 149 PLAN: NWP10021
+1|625|167|39|Group 1.
+1|614|167|13|R1
+1|648|314|62|BLD26-01179
+1|648|408|67|Building Permit
+1|637|408|56|(Residential)
+1|625|408|72|New Sub Permit
+1|648|502|25|$0.00
+1|637|502|6|0
+1|602|54|76|Applicant Name
+1|585|54|52|SCOTT LIN
+1|564|54|81|Contractor Name
+1|564|308|94|Contractor Address
+1|549|54|147|JIA XING CONSTRUCTION LTD
+1|548|308|211|6868 TISDELL ST VANCOUVER, BC V6P 3M7
+1|531|54|55|Description
+1|512|54|512|(UNIT 1 & 2) 1 Principal Building with 2 Primary Dwelling Units **(Please Note: All Fees paid Under Master Building
+1|501|54|104|Permit BLD26-00862)**
+1|469|56|61|Site Address
+1|470|170|84|Legal Description
+1|459|170|123|Current / Underlying Zone
+1|470|318|31|Permit
+1|459|318|38|Number
+1|470|401|77|Permit Category
+1|459|401|75|Type of Change
+1|470|498|67|Value of Work
+1|459|498|78|Number of Units
+1|440|54|111|6910 WILLINGDON AVE
+1|438|167|129|LOT: 1 BLOCK: C DISTRICT
+1|427|167|127|LOT: 149 PLAN: NWP10021
+1|416|167|39|Group 1.
+1|405|167|13|R1
+1|438|314|62|BLD26-00862
+1|438|408|67|Building Permit
+1|427|408|56|(Residential)
+1|416|408|20|New
+1|438|502|64|$2,264,300.00
+1|427|502|6|0
+1|393|54|76|Applicant Name
+1|376|54|52|SCOTT LIN
+1|354|54|81|Contractor Name
+1|354|308|94|Contractor Address
+1|340|54|147|JIA XING CONSTRUCTION LTD
+1|339|308|211|6868 TISDELL ST VANCOUVER, BC V6P 3M7
+1|321|54|55|Description
+1|303|54|509|E-File - (MASTER BUILDING PERMIT) 2 Principal Buildings with 4 Primary Dwelling Units and Parking Pads (Total
+1|292|54|37|Units: 4)
+1|259|56|61|Site Address
+1|261|170|84|Legal Description
+1|250|170|123|Current / Underlying Zone
+1|261|318|31|Permit
+1|250|318|38|Number
+1|261|401|77|Permit Category
+1|250|401|75|Type of Change
+1|261|498|67|Value of Work
+1|250|498|78|Number of Units
+1|231|54|101|3625 BRIGHTON AVE
+1|229|167|124|LOT: 33 DISTRICT LOT: 40
+1|218|167|124|PLAN: NWP28710 Group 1,
+1|207|167|51|1600-8405.
+1|196|167|14|M2
+1|229|314|62|BLD26-00239
+1|229|408|67|Building Permit
+1|218|408|60|(Commercial)
+1|207|408|42|Alteration
+1|229|502|50|$30,000.00
+1|218|502|6|0
+1|183|54|76|Applicant Name
+1|167|54|79|JAMES COOPER
+1|145|54|81|Contractor Name
+1|145|308|94|Contractor Address
+1|131|54|182|THE ECONO-RACK GROUP (2015) INC
+1|130|308|191|810 CLIVEDEN AVE DELTA, BC V3M 5R5
+1|112|54|55|Description
+1|94|54|373|"MACDONALD'S HOME HEALTH CARE"; Permit for New Racking only (1st Tenant)
+1|732|237|258|Permits Issued On: December 04, 2026
+2|751|56|61|Site Address
+2|752|170|84|Legal Description
+2|741|170|123|Current / Underlying Zone
+2|752|318|31|Permit
+2|741|318|38|Number
+2|752|401|77|Permit Category
+2|741|401|75|Type of Change
+2|752|498|67|Value of Work
+2|741|498|78|Number of Units
+2|722|54|103|3 - 6910 WILLINGDON
+2|711|54|20|AVE
+2|720|167|129|LOT: 1 BLOCK: C DISTRICT
+2|709|167|127|LOT: 149 PLAN: NWP10021
+2|698|167|39|Group 1.
+2|687|167|13|R1
+2|720|314|62|BLD26-01180
+2|720|408|67|Building Permit
+2|709|408|56|(Residential)
+2|698|408|72|New Sub Permit
+2|720|502|25|$0.00
+2|709|502|6|0
+2|675|54|76|Applicant Name
+2|658|54|52|SCOTT LIN
+2|636|54|81|Contractor Name
+2|636|308|94|Contractor Address
+2|622|54|147|JIA XING CONSTRUCTION LTD
+2|621|308|211|6868 TISDELL ST VANCOUVER, BC V6P 3M7
+2|603|54|55|Description
+2|585|54|512|(UNIT 3 & 4) 1 Principal Building with 2 Primary Dwelling Units **(Please Note: All Fees paid Under Master Building
+2|574|54|104|Permit BLD26-00862)**
+2|541|56|61|Site Address
+2|543|170|84|Legal Description
+2|532|170|123|Current / Underlying Zone
+2|543|318|31|Permit
+2|532|318|38|Number
+2|543|401|77|Permit Category
+2|532|401|75|Type of Change
+2|543|498|67|Value of Work
+2|532|498|78|Number of Units
+2|513|54|108|111 - 5497 REGENT ST
+2|511|167|124|LOT: 11 DISTRICT LOT: 74
+2|500|167|74|PLAN: EPS7221
+2|489|167|14|CD
+2|511|314|62|BLD26-01494
+2|511|408|67|Building Permit
+2|500|408|60|(Commercial)
+2|489|408|25|Other
+2|511|502|44|$2,500.00
+2|500|502|6|0
+2|477|54|76|Applicant Name
+2|460|54|77|GALAXIE SIGNS
+2|438|54|81|Contractor Name
+2|438|308|94|Contractor Address
+2|424|54|77|GALAXIE SIGNS
+2|423|308|222|102 - 5371 REGENT ST BURNABY, BC V5C 4H4
+2|405|54|55|Description
+2|387|54|258|EVS AUTOMATION + Logo - 1 non illuminated fascia sign
+2|351|56|61|Site Address
+2|353|170|84|Legal Description
+2|341|170|123|Current / Underlying Zone
+2|353|318|31|Permit
+2|341|318|38|Number
+2|353|401|77|Permit Category
+2|341|401|75|Type of Change
+2|353|498|67|Value of Work
+2|341|498|78|Number of Units
+2|323|54|56|NE20 - 3700
+2|311|54|86|WILLINGDON AVE
+2|321|167|142|LOT: 1 DISTRICT LOT: 71 & 72
+2|310|167|133|PLAN: EPP112033 GROUP 1
+2|299|167|12|P2
+2|321|314|62|BLD26-01329
+2|321|408|67|Building Permit
+2|310|408|60|(Commercial)
+2|299|408|42|Alteration
+2|321|502|50|$15,000.00
+2|310|502|6|0
+2|286|54|76|Applicant Name
+2|270|54|76|PAUL DREXLER
+2|248|54|81|Contractor Name
+2|248|308|94|Contractor Address
+2|234|54|197|ALFRED HORIE CONSTRUCTION CO LTD
+2|233|308|182|3830 1ST AVE BURNABY, BC V5C 3W1
+2|215|54|55|Description
+2|197|54|448|BCIT NE20 - Interior alterations & finishing for existing NE20 building (Rooms 101D-101C & 120-130)

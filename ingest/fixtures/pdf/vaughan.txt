@@ -1,0 +1,499 @@
+1|391|198|256|CF VAUGHAN PORTFOLIO INC.c/o REALSPACE MGMT GROUP INC.
+1|391|461|162|, 3790 VICTORIA PARK Ave 100 TORONTO
+1|391|630|12|ON
+1|391|649|34|M2H 3H7
+1|244|198|557|"Bouclair" 2 Wall signs one at the storefront and the other on the rear facade, both detached letters and lit. Additionally a video wall inside a storefront window
+1|244|755|40|BP: 26-121
+1|122|198|489|Proposed secondary suite in basement 54.34sqm, partial finished basement for personal use - 20.5sqm & proposed below grade entrance
+1|256|426|43|114B & 115
+1|518|432|33|11/1/26
+1|518|504|39|11/30/26
+1|500|714|39|12/10/26
+1|464|12|73|26 130408 000 00-C
+1|464|117|40|11/01/2026
+1|464|180|107|Business and Prof. Office Unit
+1|464|312|97|Repair of Existing Structure
+1|464|467|40|$25,000.00
+1|464|579|4|0
+1|464|635|16|3.00
+1|464|695|9|37
+1|452|198|161|ADDCOR GENERAL CONSTRUCTION LTD.
+1|452|366|80|, 110 Ansley Grove Rd
+1|452|453|32|Vaughan
+1|452|492|12|ON
+1|452|511|30|L4L 3R1
+1|440|468|77|PLAN M1855 Block H
+1|428|198|346|Structural building repairs to unit 7 damaged by vehicle impact in accordance with Part 11 of OBC
+1|428|702|5|Y
+1|440|198|111|110 Ansley Grove Rd L4L 3R1
+1|403|12|73|26 125889 000 00-C
+1|403|117|40|11/02/2026
+1|403|180|74|Warehouse Use Unit
+1|403|312|77|Interior Unit Alteration
+1|403|463|44|$364,019.80
+1|403|579|4|0
+1|403|626|24|260.20
+1|403|695|9|17
+1|379|468|68|PLAN M2043 Lot 1
+1|367|198|157|Interior Reno to Package/Processing Facility
+1|367|702|5|Y
+1|379|198|85|20 Staffern Dr L4K 2X2
+1|342|12|73|26 117209 000 00-C
+1|342|117|40|11/02/2026
+1|342|180|84|Temporary Sales Office
+1|342|314|16|New
+1|342|463|44|$269,250.96
+1|342|579|4|0
+1|342|626|24|208.56
+1|342|695|9|11
+1|330|198|89|Alletto Developments Ltd
+1|330|294|74|, 101 BRADWICK Dr
+1|330|374|40|VAUGHAN
+1|330|420|12|ON
+1|330|439|31|L4K 1K5
+1|318|468|55|CONC 2 Lot 20
+1|306|198|210|GREENPARK - ALLETTO - TEMPORARY SALES OFFICE
+1|306|702|5|Y
+1|318|198|58|9933 Dufferin St
+1|280|12|72|26 117217 000 00-S
+1|280|117|40|11/02/2026
+1|280|180|116|Sign Fixed (Wall, Ground, Pylon)
+1|280|314|16|New
+1|280|463|44|$800,000.00
+1|280|579|4|0
+1|280|635|16|0.00
+1|280|695|9|29
+1|268|198|83|Alston Investments Inc.
+1|268|287|58|, 152 Alston Ave
+1|268|352|46|Pointe Claire
+1|268|405|12|PQ
+1|268|423|32|H9R 6B4
+1|256|468|76|CONC 5 Part of Lot 5
+1|256|544|76|CONC 5 Part of Lot 4
+1|244|702|5|Y
+1|256|198|94|7575 Weston Rd L4L 9K5
+1|219|12|72|26 134365 000 00-A
+1|219|117|40|11/02/2026
+1|219|180|88|Semi-Detached Dwelling
+1|219|312|97|Repair of Existing Structure
+1|219|467|40|$10,000.00
+1|219|579|4|0
+1|219|635|16|1.00
+1|219|695|9|53
+1|207|205|66|, 30 Villa Antica Dr
+1|207|277|43|Woodbridge
+1|207|327|12|ON
+1|207|346|31|L4H 1P9
+1|195|468|87|PLAN 65M3276 Lot 35R
+1|183|198|80|Repair of garage walls
+1|183|702|5|Y
+1|195|198|97|30 Villa Antica Dr L4H 1P9
+1|158|12|78|26 111524 000 00-SS
+1|158|117|40|11/02/2026
+1|158|180|65|Street Townhouse
+1|158|314|16|New
+1|158|467|40|$50,717.40
+1|158|579|4|1
+1|158|630|20|74.84
+1|158|695|9|40
+1|146|205|64|, 24 Sedgewick Pl
+1|146|275|43|Woodbridge
+1|146|325|12|ON
+1|146|343|30|L4H 3J5
+1|134|468|94|PLAN 65M4145 Block 185
+1|134|561|91|PLAN 65R33042 Part 1-2
+1|122|702|5|Y
+1|134|198|93|24 Sedgewick Pl L4H 3J5
+1|96|12|77|26 138897 000 00-PL
+1|96|117|40|11/03/2026
+1|96|180|87|Plumbing - Non Housing
+1|96|312|99|Backflow Prevention Device
+1|96|472|36|$3,100.00
+1|96|579|4|0
+1|96|635|16|0.00
+1|96|695|9|29
+1|84|198|71|N.S Mechanical Inc.
+1|84|276|57|, 8131 Keele St
+1|84|344|37|1 Concord
+1|84|387|12|ON
+1|84|406|30|L4K 1Z2
+1|72|468|81|PLAN 65M2172 Lot 27
+1|60|198|172|Installation of Premise Isolation Backflow Device
+1|72|198|78|57 Sante Dr L4K 3C4
+1|18|712|45|Page 1 of 34
+1|440|426|4|7
+1|379|426|4|7
+1|586|618|76|The City of Vaughan
+1|576|618|107|2141 Major Mackenzie Drive
+1|565|618|64|Vaughan, Ontario
+1|555|618|65|Canada, L6A 1T1
+1|545|618|70|Tel (905) 832-8510
+1|534|618|72|Fax (905) 832-8558
+1|557|253|274|Monthly Building Permit Issuance Report
+1|519|240|189|Based on Building permits Issued between
+1|501|651|58|Date Printed:
+1|453|157|28|Owner:
+1|441|51|133|Project Address/Legal Description:
+1|429|108|76|Project Description:
+1|429|664|36|Print Flag:
+1|477|672|39|City Block
+1|477|633|18|Area
+1|477|543|52|Units Created
+1|477|445|62|Estimated Value
+1|477|312|51|Type of Work
+1|477|180|63|Type of Building
+1|477|117|25|Issued
+1|477|12|57|Permit Number
+1|441|402|18|Unit:
+1|392|157|28|Owner:
+1|380|51|133|Project Address/Legal Description:
+1|368|108|76|Project Description:
+1|368|664|36|Print Flag:
+1|416|672|39|City Block
+1|416|633|18|Area
+1|416|543|52|Units Created
+1|416|445|62|Estimated Value
+1|416|312|51|Type of Work
+1|416|180|63|Type of Building
+1|416|117|25|Issued
+1|416|12|57|Permit Number
+1|380|402|18|Unit:
+1|330|157|28|Owner:
+1|318|51|133|Project Address/Legal Description:
+1|306|108|76|Project Description:
+1|306|664|36|Print Flag:
+1|354|672|39|City Block
+1|354|633|18|Area
+1|354|543|52|Units Created
+1|354|445|62|Estimated Value
+1|354|312|51|Type of Work
+1|354|180|63|Type of Building
+1|354|117|25|Issued
+1|354|12|57|Permit Number
+1|318|402|18|Unit:
+1|269|157|28|Owner:
+1|257|51|133|Project Address/Legal Description:
+1|245|108|76|Project Description:
+1|245|664|36|Print Flag:
+1|293|672|39|City Block
+1|293|633|18|Area
+1|293|543|52|Units Created
+1|293|445|62|Estimated Value
+1|293|312|51|Type of Work
+1|293|180|63|Type of Building
+1|293|117|25|Issued
+1|293|12|57|Permit Number
+1|257|402|18|Unit:
+1|208|157|28|Owner:
+1|196|51|133|Project Address/Legal Description:
+1|184|108|76|Project Description:
+1|184|664|36|Print Flag:
+1|232|672|39|City Block
+1|232|633|18|Area
+1|232|543|52|Units Created
+1|232|445|62|Estimated Value
+1|232|312|51|Type of Work
+1|232|180|63|Type of Building
+1|232|117|25|Issued
+1|232|12|57|Permit Number
+1|196|402|18|Unit:
+1|146|157|28|Owner:
+1|134|51|133|Project Address/Legal Description:
+1|122|108|76|Project Description:
+1|122|664|36|Print Flag:
+1|170|672|39|City Block
+1|170|633|18|Area
+1|170|543|52|Units Created
+1|170|445|62|Estimated Value
+1|170|312|51|Type of Work
+1|170|180|63|Type of Building
+1|170|117|25|Issued
+1|170|12|57|Permit Number
+1|134|402|18|Unit:
+1|85|157|28|Owner:
+1|73|51|133|Project Address/Legal Description:
+1|61|108|76|Project Description:
+1|61|664|36|Print Flag:
+1|109|672|39|City Block
+1|109|633|18|Area
+1|109|543|52|Units Created
+1|109|445|62|Estimated Value
+1|109|312|51|Type of Work
+1|109|180|63|Type of Building
+1|109|117|25|Issued
+1|109|12|57|Permit Number
+1|73|402|18|Unit:
+1|541|300|180|Building Standards Department
+1|519|480|17|and
+2|238|468|88|PLAN 65R26446 Part 46
+2|238|556|88|PLAN 65R26446 Part 47
+2|238|644|111|PLAN 65M3692 Part of Block 6
+2|238|754|37|YCC 1029
+2|533|198|518|GROUND FLOOR INTERIOR ALTERATION & SECOND FLOOR ADDITION OVER EXISTING OFFICES. WAREHOUSE REMAIN UNCHANGED
+2|533|716|77|25-102228 to be canc
+2|349|198|596|Converting the dock level doors into drive-in doors by raising and re-grading the surrounding asphalt with associated site servicing. 4 existing garage doors will be remov
+2|288|198|531|New unit - Panera Bread restaurant. interior fit-up, commercial kitchen installation, mechanical/electrical/plumbing systems, and associated site works.
+2|569|12|73|26 118924 000 00-C
+2|569|117|40|11/03/2026
+2|569|180|74|Warehouse Use Unit
+2|569|312|29|Addition
+2|569|463|44|$612,391.00
+2|569|579|4|0
+2|569|626|24|790.00
+2|569|695|9|31
+2|557|198|90|9375-7227 QUEBEC INC
+2|557|295|160|, 10 RUD DU DIAPASON Ave 200 QUEBEC
+2|557|462|12|PQ
+2|557|480|30|J2L 0G1
+2|545|467|85|PLAN 65M2476 Block 3
+2|545|552|54|YCC 612 (Null)
+2|533|702|5|Y
+2|545|198|92|750 Millway Ave L4K 5T7
+2|508|12|72|26 135660 000 00-A
+2|508|117|40|11/03/2026
+2|508|180|91|Single Detached Dwelling
+2|508|312|34|Alteration
+2|508|472|36|$1,314.24
+2|508|579|4|0
+2|508|635|16|2.22
+2|508|695|9|53
+2|496|205|70|, 83 AVENTURA Cr
+2|496|281|56|WOODBRIDGE
+2|496|344|12|ON
+2|496|363|32|L4H 2G2
+2|484|468|85|PLAN 65M3383 Lot 114
+2|472|198|125|LOAD BEARING WALL REMOVAL
+2|472|702|5|Y
+2|484|198|90|83 Aventura Cr L4H 2G2
+2|446|12|78|26 130021 000 00-SS
+2|446|117|40|11/03/2026
+2|446|180|91|Single Detached Dwelling
+2|446|314|16|New
+2|446|467|40|$65,234.80
+2|446|579|4|1
+2|446|630|20|91.44
+2|446|695|9|55
+2|434|205|106|, 6 BUTTERFLY HEIGHTS Ht
+2|434|317|40|VAUGHAN
+2|434|363|12|ON
+2|434|382|31|L4H 4T2
+2|422|468|81|PLAN 65M4557 Lot 46
+2|410|198|261|New secondary unit in existing single family dwelling unfinished basement
+2|410|702|5|Y
+2|422|198|80|6 Butterfly Ht L0J 0A0
+2|385|12|73|26 132824 000 00-C
+2|385|117|40|11/03/2026
+2|385|180|79|Single Use (Industrial)
+2|385|312|34|Alteration
+2|385|463|44|$250,000.00
+2|385|579|4|0
+2|385|630|20|53.53
+2|385|695|9|17
+2|373|198|65|Condor Properties
+2|373|270|47|, 1500 Hwy 7
+2|373|325|32|Vaughan
+2|373|364|12|ON
+2|373|383|31|L4K 5Y4
+2|361|468|89|PLAN 65M2623 Block 10
+2|361|198|118|55 Confederation Pkwy L4K 4Y7
+2|324|12|73|26 119369 000 00-C
+2|324|117|40|11/03/2026
+2|324|180|75|Eating Establishment
+2|324|312|34|Alteration
+2|324|463|44|$295,748.60
+2|324|579|4|0
+2|324|626|24|211.40
+2|324|700|4|8
+2|312|198|170|FMI Atlantic Inc/FMI Better Bread Company Inc.
+2|312|377|58|, 417 Connell st
+2|312|446|40|Woodstock
+2|312|492|11|NB
+2|312|510|32|E7M5G5
+2|300|468|89|PLAN 65M2325 Block 10
+2|300|557|92|PLAN 65M2325 Block 1-4
+2|288|702|5|Y
+2|300|198|98|1 Promenade Crcl L4J 4P8
+2|262|12|77|26 131919 000 00-PL
+2|262|117|40|11/03/2026
+2|262|180|87|Plumbing - Non Housing
+2|262|312|99|Backflow Prevention Device
+2|262|472|36|$6,000.00
+2|262|579|4|0
+2|262|635|16|0.00
+2|262|695|9|31
+2|250|198|74|Pro On Plumbing Inc
+2|250|279|56|, 7 The Donway
+2|250|346|28|Toronto
+2|250|380|12|ON
+2|250|399|33|M3C 3P8
+2|226|198|103|Installing Backflow Preventer
+2|238|198|102|399 Four Valley Dr L4K 5Y7
+2|201|12|78|26 135716 000 00-SS
+2|201|117|40|11/03/2026
+2|201|180|91|Single Detached Dwelling
+2|201|314|16|New
+2|201|467|40|$62,480.00
+2|201|579|4|1
+2|201|630|20|88.00
+2|201|695|9|55
+2|189|205|75|, 140 First Nations Tr
+2|189|286|32|Vaughan
+2|189|325|12|ON
+2|189|343|31|L4H 5A6
+2|177|468|81|PLAN 65M4605 Lot 49
+2|165|198|272|Convert the existing basement into a secondary unit, proposing new walk up.
+2|165|702|5|Y
+2|177|198|106|140 First Nations Tr L4H 5A6
+2|140|12|72|26 243759 000 00-A
+2|140|117|40|11/04/2026
+2|140|180|91|Single Detached Dwelling
+2|140|312|34|Alteration
+2|140|467|40|$48,946.56
+2|140|579|4|0
+2|140|630|20|82.68
+2|140|695|9|20
+2|128|205|81|, 21 GREENVIEW Crcl
+2|128|292|40|VAUGHAN
+2|128|338|12|ON
+2|128|357|31|L6A 0B5
+2|116|468|85|PLAN 65M3878 Lot 133
+2|104|198|134|FINISH BASEMENT for personal use,
+2|104|335|178|2nd suite is in main floor under permit : 23 143759
+2|104|702|5|Y
+2|116|198|101|21 Greenview Crcl L6A 0B5
+2|79|12|73|26 115950 000 00-C
+2|79|117|40|11/04/2026
+2|79|180|119|Group Home (Instit. Care Facility)
+2|79|312|85|Fire Protection Systems
+2|79|467|40|$10,000.00
+2|79|579|4|0
+2|79|626|24|124.82
+2|79|695|9|12
+2|67|198|45|Care as One
+2|67|250|108|, 467 Edgeley Blvd 3 Concord
+2|67|365|12|ON
+2|67|383|31|L4K 4E9
+2|55|468|55|CONC 2 Lot 21
+2|43|198|302|Installation of two mag-locks and associated equipment in the basment and 2nd floor.
+2|43|702|5|Y
+2|55|198|99|10090 Bathurst St L6A 1S2
+2|18|712|45|Page 2 of 34
+2|545|426|4|8
+2|300|426|23|E0251
+2|558|157|28|Owner:
+2|546|51|133|Project Address/Legal Description:
+2|534|108|76|Project Description:
+2|534|664|36|Print Flag:
+2|582|672|39|City Block
+2|582|633|18|Area
+2|582|543|52|Units Created
+2|582|445|62|Estimated Value
+2|582|312|51|Type of Work
+2|582|180|63|Type of Building
+2|582|117|25|Issued
+2|582|12|57|Permit Number
+2|546|402|18|Unit:
+2|496|157|28|Owner:
+2|484|51|133|Project Address/Legal Description:
+2|472|108|76|Project Description:
+2|472|664|36|Print Flag:
+2|520|672|39|City Block
+2|520|633|18|Area
+2|520|543|52|Units Created
+2|520|445|62|Estimated Value
+2|520|312|51|Type of Work
+2|520|180|63|Type of Building
+2|520|117|25|Issued
+2|520|12|57|Permit Number
+2|484|402|18|Unit:
+2|435|157|28|Owner:
+2|423|51|133|Project Address/Legal Description:
+2|411|108|76|Project Description:
+2|411|664|36|Print Flag:
+2|459|672|39|City Block
+2|459|633|18|Area
+2|459|543|52|Units Created
+2|459|445|62|Estimated Value
+2|459|312|51|Type of Work
+2|459|180|63|Type of Building
+2|459|117|25|Issued
+2|459|12|57|Permit Number
+2|423|402|18|Unit:
+2|374|157|28|Owner:
+2|362|51|133|Project Address/Legal Description:
+2|350|108|76|Project Description:
+2|350|664|36|Print Flag:
+2|398|672|39|City Block
+2|398|633|18|Area
+2|398|543|52|Units Created
+2|398|445|62|Estimated Value
+2|398|312|51|Type of Work
+2|398|180|63|Type of Building
+2|398|117|25|Issued
+2|398|12|57|Permit Number
+2|362|402|18|Unit:
+2|312|157|28|Owner:
+2|300|51|133|Project Address/Legal Description:
+2|288|108|76|Project Description:
+2|288|664|36|Print Flag:
+2|336|672|39|City Block
+2|336|633|18|Area
+2|336|543|52|Units Created
+2|336|445|62|Estimated Value
+2|336|312|51|Type of Work
+2|336|180|63|Type of Building
+2|336|117|25|Issued
+2|336|12|57|Permit Number
+2|300|402|18|Unit:
+2|251|157|28|Owner:
+2|239|51|133|Project Address/Legal Description:
+2|227|108|76|Project Description:
+2|227|664|36|Print Flag:
+2|275|672|39|City Block
+2|275|633|18|Area
+2|275|543|52|Units Created
+2|275|445|62|Estimated Value
+2|275|312|51|Type of Work
+2|275|180|63|Type of Building
+2|275|117|25|Issued
+2|275|12|57|Permit Number
+2|239|402|18|Unit:
+2|190|157|28|Owner:
+2|178|51|133|Project Address/Legal Description:
+2|166|108|76|Project Description:
+2|166|664|36|Print Flag:
+2|214|672|39|City Block
+2|214|633|18|Area
+2|214|543|52|Units Created
+2|214|445|62|Estimated Value
+2|214|312|51|Type of Work
+2|214|180|63|Type of Building
+2|214|117|25|Issued
+2|214|12|57|Permit Number
+2|178|402|18|Unit:
+2|129|157|28|Owner:
+2|117|51|133|Project Address/Legal Description:
+2|105|108|76|Project Description:
+2|105|664|36|Print Flag:
+2|153|672|39|City Block
+2|153|633|18|Area
+2|153|543|52|Units Created
+2|153|445|62|Estimated Value
+2|153|312|51|Type of Work
+2|153|180|63|Type of Building
+2|153|117|25|Issued
+2|153|12|57|Permit Number
+2|117|402|18|Unit:
+2|67|157|28|Owner:
+2|55|51|133|Project Address/Legal Description:
+2|43|108|76|Project Description:
+2|43|664|36|Print Flag:
+2|91|672|39|City Block
+2|91|633|18|Area
+2|91|543|52|Units Created
+2|91|445|62|Estimated Value
+2|91|312|51|Type of Work
+2|91|180|63|Type of Building
+2|91|117|25|Issued
+2|91|12|57|Permit Number
+2|55|402|18|Unit:

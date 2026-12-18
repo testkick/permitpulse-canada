@@ -7,5 +7,7 @@ import { montreal } from "./montreal";
 import { surrey } from "./surrey";
 import { mississauga } from "./mississauga";
 import { brampton } from "./brampton";
+import { burnaby } from "./burnaby";
+import { vaughan } from "./vaughan";
 
-export const ADAPTERS: Record<string, CityAdapter> = { vancouver, toronto, calgary, edmonton, montreal, surrey, mississauga, brampton };
+export const ADAPTERS: Record<string, CityAdapter> = { vancouver, toronto, calgary, edmonton, montreal, surrey, mississauga, brampton, burnaby, vaughan };

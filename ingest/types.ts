@@ -12,7 +12,7 @@ export type StakeholderRole =
 
 export const CITY_PROVINCE: Record<string, string> = {
   Vancouver: "BC", Toronto: "ON", Calgary: "AB", Edmonton: "AB", Montreal: "QC",
-  Surrey: "BC", Mississauga: "ON", Brampton: "ON",
+  Surrey: "BC", Mississauga: "ON", Brampton: "ON", Burnaby: "BC", Vaughan: "ON",
 };
 
 export interface RawParty {
