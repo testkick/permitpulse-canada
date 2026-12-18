@@ -49,6 +49,33 @@ export function mapBrampton(f: { attributes: any; geometry?: any }): RawPermit {
   };
 }
 
+/**
+ * One permit can appear on several rows (one per address point / sub-description). Collapse them
+ * deterministically so repeated runs produce the same record and the merge sees it as unchanged.
+ */
+export function dedupeBrampton(rows: RawPermit[]): RawPermit[] {
+  const groups = new Map<string, RawPermit[]>();
+  for (const r of rows) groups.set(r.permit_number, [...(groups.get(r.permit_number) ?? []), r]);
+  return [...groups.values()].map((g) => {
+    if (g.length === 1) return g[0];
+    const sorted = [...g].sort((a, b) => Number((b.raw as any).OBJECTID ?? 0) - Number((a.raw as any).OBJECTID ?? 0));
+    const base = sorted[0];
+    const descs = [...new Set(g.map((r) => r.description).filter(Boolean))].sort();
+    const parties = new Map<string, NonNullable<RawPermit["parties"]>[number]>();
+    for (const r of sorted) for (const p of r.parties ?? []) if (!parties.has(p.name.toUpperCase())) parties.set(p.name.toUpperCase(), p);
+    const issued = g.map((r) => r.issued_date).filter(Boolean).sort()[0] ?? null;
+    return {
+      ...base,
+      description: descs.join("; ") || null,
+      issued_date: issued,
+      status: issued ? (g.some((r) => r.status === "completed") ? "completed" : "issued") : base.status,
+      dwelling_units: Math.max(0, ...g.map((r) => r.dwelling_units ?? 0)) || null,
+      floor_area_sqm: Math.max(0, ...g.map((r) => r.floor_area_sqm ?? 0)) || null,
+      parties: [...parties.values()],
+    };
+  });
+}
+
 export const brampton: CityAdapter = {
   id: "brampton",
   city: "Brampton",
@@ -61,6 +88,6 @@ export const brampton: CityAdapter = {
       orderBy: "INDATE DESC",
       limit, pageSize: 1000,
     });
-    return feats.filter((f) => !isSignPermit(f.attributes.SUBDESC)).map(mapBrampton);
+    return dedupeBrampton(feats.filter((f) => !isSignPermit(f.attributes.SUBDESC)).map(mapBrampton));
   },
 };
